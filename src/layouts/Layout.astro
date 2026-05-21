@@ -156,6 +156,26 @@ const {
     transform: translateY(0);
   }
 
+  @supports (animation-timeline: view()) {
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+      transition: none !important;
+    }
+  }
+
   .animate-mount {
     opacity: 1;
     transform: translateY(0);
@@ -173,6 +193,10 @@ const {
 
 <script>
   function setupScrollReveal() {
+    if (CSS.supports('animation-timeline: view()')) {
+      return;
+    }
+
     const observerOptions = {
       threshold: 0.1,
       rootMargin: '0px 0px -50px 0px'
