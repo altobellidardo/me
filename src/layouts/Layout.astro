@@ -58,9 +58,14 @@ const {
     --text-muted: rgba(245, 245, 245, 0.68);
     --accent: #ff4d00;
     --accent-bright: #ff6b2b;
-    --accent-soft: rgba(255, 77, 0, 0.1);
-    --accent-border: rgba(255, 77, 0, 0.45);
-    --font-display: 'Syne', sans-serif;
+    --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+    --accent-glow: color-mix(in srgb, var(--accent) 9%, transparent);
+    --accent-featured: color-mix(in srgb, var(--accent) 7%, transparent);
+    --accent-spotlight: color-mix(in srgb, var(--accent) 14%, transparent);
+    --accent-card-border: color-mix(in srgb, var(--accent) 26%, transparent);
+    --accent-border: color-mix(in srgb, var(--accent) 45%, transparent);
+    --font-display: 'Bricolage Grotesque', sans-serif;
+    --font-index: 'Syne', sans-serif;
     --font-body: 'Bricolage Grotesque', sans-serif;
     --border: rgba(245, 245, 245, 0.12);
     --border-strong: rgba(245, 245, 245, 0.24);
@@ -95,7 +100,7 @@ const {
     height: 60vw;
     max-width: 760px;
     max-height: 760px;
-    background: radial-gradient(circle, rgba(255, 77, 0, 0.09) 0%, transparent 65%);
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
     pointer-events: none;
     z-index: 0;
   }
@@ -115,6 +120,7 @@ const {
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* Include animation-range: entry to exclude browsers with only partial scroll-timeline support */
     @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
       @keyframes progress-grow {
         from {
@@ -207,6 +213,7 @@ const {
     text-transform: uppercase;
     font-weight: 800;
     line-height: 0.95;
+    letter-spacing: -0.025em;
     margin: 0;
     text-wrap: balance;
   }

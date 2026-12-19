@@ -2,6 +2,8 @@
 title: "FSM-studio"
 description: "Visual editor to design, validate, minimize, and simulate Moore finite state machines directly in the browser."
 pubDate: 2026-12-10
+repoUrl: "https://github.com/altobellidardo/FSM-studio"
+demoUrl: "https://moore-studio.pages.dev/"
 tags: ["JavaScript", "FSM", "Canvas", "Cloudflare Pages"]
 featured: false
 ---
@@ -17,8 +19,3 @@ FSM-studio is a browser-based visual editor for designing, validating, and simul
 - **Validation & Minimization:** Checks determinism, initial state, missing transitions, reachability, references, and minimizes deterministic Moore machines.
 - **Simulation & Export:** Simulate input words step-by-step, import `.moore.json` projects, and export diagrams or tables.
 - **Quality Tooling:** Built with Bun, Biome, unit tests, and E2E browser tests.
-
-## Links
-
-- **Live Demo**: [https://moore-studio.pages.dev/](https://moore-studio.pages.dev/)
-- **Repository**: [https://github.com/altobellidardo/FSM-studio](https://github.com/altobellidardo/FSM-studio)

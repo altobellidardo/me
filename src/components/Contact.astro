@@ -4,7 +4,10 @@
 <section id="contact" class="reveal">
   <div class="editorial-grid">
     <div class="title-wrap">
-      <h2 class="section-title">04 /<br />Contact</h2>
+      <h2 class="section-title">
+        <span class="sec-idx">04 /</span>
+        Contact
+      </h2>
     </div>
 
     <div class="content">
@@ -52,7 +55,7 @@
 
       <footer class="footer-note">
         <span>© {new Date().getFullYear()} Dardo Altobelli · Campana, Argentina</span>
-        <span>Built with Astro</span>
+        <a href="#hero" class="back-top">Back to top ↑</a>
       </footer>
     </div>
   </div>
@@ -73,16 +76,15 @@
       try {
         await navigator.clipboard.writeText(email);
         feedback.textContent = 'Email Copied ✓';
-        feedback.style.color = 'var(--accent)';
-        feedback.style.opacity = '1';
+        feedback.classList.add('copied');
 
         setTimeout(() => {
           feedback.textContent = originalText;
-          feedback.style.color = '';
-          feedback.style.opacity = '';
+          feedback.classList.remove('copied');
         }, 2000);
       } catch {
         feedback.textContent = email;
+        feedback.classList.add('copied');
       }
     };
   }
@@ -105,6 +107,15 @@
     font-size: clamp(2.5rem, 4.5vw, 4rem);
     color: var(--accent);
     margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sec-idx {
+    font-family: var(--font-index);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
   }
 
   .accent-text {
@@ -171,16 +182,21 @@
     transform: translateX(-16px);
     transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo);
     color: var(--text-muted);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.01em;
     font-family: var(--font-body);
     pointer-events: none;
     white-space: nowrap;
   }
 
   .big-link:hover .hover-text,
-  .big-link:focus-visible .hover-text {
+  .big-link:focus-visible .hover-text,
+  .hover-text.copied {
     opacity: 1;
     transform: translateX(0);
+  }
+
+  .hover-text.copied {
+    color: var(--accent);
   }
 
   .email-wrapper {
@@ -193,6 +209,7 @@
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
     color: var(--text-muted);
@@ -200,6 +217,19 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-weight: 600;
+  }
+
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.25rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .back-top:hover {
+    color: var(--accent);
   }
 
   @media (max-width: 900px) {
@@ -218,7 +248,14 @@
       padding-left: 0.75rem;
     }
     .hover-text {
-      display: none;
+      display: block;
+      opacity: 1;
+      transform: none;
+      font-size: 0.78rem;
+      margin-left: auto;
+    }
+    .big-link {
+      flex-wrap: wrap;
     }
   }
 </style>

@@ -2,6 +2,8 @@
 title: "AeroEve"
 description: "AI Travel Planner & Flight Price Radar built for the eve Builder Challenge using eve, Next.js, and multi-agent workflows."
 pubDate: 2026-12-07
+repoUrl: "https://github.com/altobellidardo/aeroeve"
+demoUrl: "https://aeroeve.vercel.app"
 tags: ["TypeScript", "Next.js", "AI Agents", "eve"]
 featured: false
 ---
@@ -17,8 +19,3 @@ AeroEve is an AI Travel Planner and Flight Price Radar built for the **eve Build
 - **Specialist Subagent:** Delegates multi-day itinerary design to a dedicated `itinerary_architect` subagent organized by walkable neighborhoods.
 - **Deterministic Budget Auditor:** Verifies flights, baggage, lodging, daily food/transit, activities, and a 10% buffer.
 - **Human-in-the-Loop Approval:** Pauses durably for explicit approval before locking a flight and exporting `.ics` calendar and `.md` itinerary files.
-
-## Links
-
-- **Live Demo**: [https://aeroeve.vercel.app](https://aeroeve.vercel.app)
-- **Repository**: [https://github.com/altobellidardo/aeroeve](https://github.com/altobellidardo/aeroeve)

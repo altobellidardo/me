@@ -13,7 +13,10 @@ const sortedProjects = projects.sort((a, b) => {
 
 <section id="projects" class="reveal">
   <div class="header">
-    <h2 class="section-title">03 /<br />Projects</h2>
+    <h2 class="section-title">
+      <span class="sec-idx">03 /</span>
+      Projects
+    </h2>
     <p>Selected open-source, systems, and full-stack builds from GitHub.</p>
   </div>
 
@@ -24,6 +27,17 @@ const sortedProjects = projects.sort((a, b) => {
         transition:name={`card-${project.id}`}
       >
         <div class="card-spotlight" aria-hidden="true"></div>
+
+        {project.data.previewImage && (
+          <div class="card-preview" aria-hidden="true">
+            <img
+              src={project.data.previewImage}
+              alt={project.data.previewAlt ?? project.data.title}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
 
         <div class="card-top">
           <span class="number" transition:name={`num-${project.id}`}>
@@ -40,14 +54,49 @@ const sortedProjects = projects.sort((a, b) => {
         <div class="card-body">
           <h3 transition:name={`title-${project.id}`}>{project.data.title}</h3>
           <p>{project.data.description}</p>
-        </div>
-
-        <div class="card-footer">
           <ul class="tag-list" aria-label="Technologies">
             {project.data.tags.slice(0, 4).map((tag) => (
               <li>{tag}</li>
             ))}
           </ul>
+        </div>
+
+        <div class="card-footer">
+          <div class="quick-links">
+            {project.data.demoUrl && (
+              <a
+                href={project.data.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link"
+                aria-label={`Open live demo for ${project.data.title}`}
+              >
+                Live <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.data.cratesUrl && (
+              <a
+                href={project.data.cratesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link"
+                aria-label={`Open ${project.data.title} on crates.io`}
+              >
+                Crate <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.data.repoUrl && (
+              <a
+                href={project.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link"
+                aria-label={`Open GitHub repository for ${project.data.title}`}
+              >
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
 
           <a
             href={`/projects/${project.id}`}
@@ -96,18 +145,25 @@ const sortedProjects = projects.sort((a, b) => {
   .section-title {
     font-size: clamp(2.5rem, 4.5vw, 4rem);
     color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sec-idx {
+    font-family: var(--font-index);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
   }
 
   .header p {
     max-width: 340px;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 600;
+    font-size: 0.98rem;
+    font-weight: 500;
     color: var(--text-muted);
     text-align: right;
     margin: 0;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   /* Equal 2-column grid: 2 featured cards fill row 1, remaining 4 fill rows 2 & 3 evenly */
@@ -128,16 +184,43 @@ const sortedProjects = projects.sort((a, b) => {
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-height: 300px;
+    min-height: 310px;
     border-radius: 2px;
     overflow: hidden;
     transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease;
   }
 
   .project-card.featured {
-    min-height: 360px;
-    background: linear-gradient(155deg, rgba(255, 77, 0, 0.07) 0%, var(--surface) 58%);
-    border-color: rgba(255, 77, 0, 0.26);
+    min-height: 370px;
+    background: linear-gradient(155deg, var(--accent-featured) 0%, var(--surface) 58%);
+    border-color: var(--accent-card-border);
+  }
+
+  .card-preview {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.13;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-out-expo);
+  }
+
+  .card-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(1) contrast(1.1);
+    transition: filter 0.35s ease;
+  }
+
+  .project-card:hover .card-preview {
+    opacity: 0.24;
+    transform: scale(1.03);
+  }
+
+  .project-card:hover .card-preview img {
+    filter: grayscale(0.25) contrast(1.05);
   }
 
   .card-spotlight {
@@ -147,11 +230,11 @@ const sortedProjects = projects.sort((a, b) => {
     opacity: 0;
     background: radial-gradient(
       340px circle at var(--mx) var(--my),
-      rgba(255, 77, 0, 0.14),
+      var(--accent-spotlight),
       transparent 70%
     );
     transition: opacity 0.3s ease;
-    z-index: 0;
+    z-index: 1;
   }
 
   .project-card:hover .card-spotlight {
@@ -167,7 +250,7 @@ const sortedProjects = projects.sort((a, b) => {
   .card-body,
   .card-footer {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   .card-top {
@@ -179,11 +262,11 @@ const sortedProjects = projects.sort((a, b) => {
   }
 
   .number {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-family: var(--font-index);
+    font-size: 1rem;
     font-weight: 800;
     color: var(--accent);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
   }
 
   .card-badges {
@@ -213,27 +296,48 @@ const sortedProjects = projects.sort((a, b) => {
   }
 
   .card-body h3 {
-    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
     margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
   }
 
   .project-card.featured .card-body h3 {
-    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    font-size: clamp(1.95rem, 3.2vw, 2.7rem);
   }
 
   .card-body p {
     font-size: 0.98rem;
     line-height: 1.6;
     color: var(--text-muted);
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.25rem;
     max-width: 54ch;
+  }
+
+  .tag-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag-list li {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.22rem 0.52rem;
+    border-radius: 2px;
   }
 
   .card-footer {
     margin-top: auto;
-    padding-top: 1.25rem;
+    padding-top: 1.15rem;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
@@ -242,32 +346,36 @@ const sortedProjects = projects.sort((a, b) => {
     gap: 0.85rem;
   }
 
-  .tag-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
+  .quick-links {
+    display: inline-flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 1rem;
   }
 
-  .tag-list li {
-    font-size: 0.72rem;
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 36px;
+    font-size: 0.76rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 600;
+    letter-spacing: 0.1em;
     color: var(--text-muted);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 0.24rem 0.55rem;
-    border-radius: 2px;
+    transition: color 0.2s ease;
+  }
+
+  .ext-link:hover {
+    color: var(--accent);
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.55rem 1.05rem;
+    min-height: 38px;
+    padding: 0.5rem 1rem;
     border: 1px solid var(--border-strong);
     font-weight: 700;
     text-transform: uppercase;
@@ -308,7 +416,7 @@ const sortedProjects = projects.sort((a, b) => {
     }
     .header p {
       text-align: left;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
     }
     .editorial-grid {
       grid-template-columns: 1fr;

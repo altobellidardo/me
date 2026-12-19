@@ -27,16 +27,32 @@
   </div>
 
   <div class="hero-bottom animate-mount" style="transition-delay: 0.36s;">
-    <div class="subline">
-      <span class="tag">Software Engineer</span>
-      <span class="tag">Systems &amp; AI Tooling</span>
-      <span class="tag">Builder</span>
+    <div class="hero-pitch">
+      <p class="pitch-copy">
+        End-to-end builder across <strong>Rust/GPUI tooling</strong>, <strong>web products</strong>, and
+        <strong>AI-assisted workflows</strong> — grounded in electronics and networking.
+      </p>
+      <div class="subline">
+        <span class="tag">Software Engineer</span>
+        <span class="tag">Systems &amp; AI Tooling</span>
+        <span class="tag">Builder</span>
+      </div>
     </div>
 
-    <a href="#projects" class="scroll-cue" aria-label="Scroll to selected projects">
-      <span>Explore Work</span>
-      <span class="cue-arrow" aria-hidden="true">↓</span>
-    </a>
+    <div class="hero-actions">
+      <a
+        href="https://github.com/altobellidardo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-btn"
+      >
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a href="#projects" class="scroll-cue" aria-label="Scroll to selected projects">
+        <span>Explore Work</span>
+        <span class="cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -88,32 +104,23 @@
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(255, 77, 0, 0.18);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes pulse-ring {
-      0%,
-      100% {
-        box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.16);
-      }
-      50% {
-        box-shadow: 0 0 0 7px rgba(255, 77, 0, 0.04);
-      }
-    }
-
-    .status-dot {
-      animation: pulse-ring 2.6s ease-in-out infinite;
-    }
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
   .quick-nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.25rem;
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-weight: 700;
+  }
+
+  .quick-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.25rem;
   }
 
   .quick-nav a:hover {
@@ -214,10 +221,57 @@
     border-top: 1px solid var(--border);
   }
 
+  .hero-pitch {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 58ch;
+  }
+
+  .pitch-copy {
+    margin: 0;
+    font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .pitch-copy strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
   .subline {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.6rem;
     flex-wrap: wrap;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-radius: 2px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .hero-btn:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
   }
 
   .tag {
@@ -243,6 +297,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.5rem 0.25rem;
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -275,7 +331,7 @@
       font-size: 0.72rem;
     }
     .line {
-      font-size: clamp(3.5rem, 15vw, 6rem);
+      font-size: clamp(2.85rem, 14.5vw, 6rem);
       line-height: 0.85;
     }
     .last-name {

@@ -1,30 +1,40 @@
 ---
+const credentials = [
+  { label: 'Achievement', value: '1st Place · National Electronics Olympiad (INET 2024)' },
+  { label: 'Education', value: 'Information Systems Eng. · UTN (In progress)' },
+  { label: 'Foundation', value: 'Electronic Technician · Roberto Rocca (2018–2024)' },
+  { label: 'Networking', value: 'Cisco CCNA 1 & CCNA 2' },
+];
 ---
 
 <section id="about" class="reveal">
   <div class="editorial-grid">
-    <h2 class="section-title">01 /<br />About</h2>
+    <h2 class="section-title">
+      <span class="sec-idx">01 /</span>
+      About
+    </h2>
     <div class="content">
       <p class="lead">
         I am a Software Engineer &amp; Builder with a foundation as a Certified Electronic Technician,
         currently studying Information Systems Engineering at UTN. I build end-to-end software across
         web, systems, and developer tooling.
       </p>
-      <div class="philosophy">
-        <h3>Engineering Roots &amp; Current Focus</h3>
-        <p>
-          Educated at Escuela Técnica Roberto Rocca, my approach combines software craftsmanship
-          (TypeScript, Python, Rust &amp; GPUI) with low-level electronics and networking fundamentals
-          (Cisco CCNA 1 &amp; 2). I work heavily with AI-assisted workflows using
-          <strong>Claude Code</strong> and <strong>Antigravity</strong> to ship faster without
-          sacrificing clarity.
-        </p>
-        <p class="spacer">
-          From native Windows launchers and published Rust crates to offline-first PWAs and visual
-          state-machine editors, I focus on tools that are fast, maintainable, and built to solve
-          real problems.
-        </p>
-      </div>
+
+      <p class="body-copy">
+        My approach combines software craftsmanship (TypeScript, Python, Rust &amp; GPUI) with low-level
+        electronics and networking fundamentals. I work heavily with AI-assisted workflows using
+        <strong>Claude Code</strong> and <strong>Antigravity</strong> to ship faster without
+        sacrificing clarity.
+      </p>
+
+      <dl class="credentials">
+        {credentials.map((item) => (
+          <div class="cred-row">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>
@@ -44,45 +54,65 @@
   .section-title {
     font-size: clamp(2.5rem, 4.5vw, 4rem);
     color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sec-idx {
+    font-family: var(--font-index);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
   }
 
   .content .lead {
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
-    line-height: 1.45;
-    font-weight: 500;
-    margin: 0;
-    max-width: 58ch;
+    font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+    line-height: 1.42;
+    font-weight: 600;
+    margin: 0 0 1.35rem;
+    max-width: 56ch;
   }
 
-  .philosophy {
-    margin-top: 2.5rem;
-    padding: 1.75rem 2rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-  }
-
-  .philosophy h3 {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-  }
-
-  .philosophy p {
+  .body-copy {
+    font-size: 1.02rem;
     color: var(--text-muted);
     line-height: 1.7;
-    margin: 0;
-    max-width: 65ch;
+    margin: 0 0 2.5rem;
+    max-width: 62ch;
   }
 
-  .philosophy strong {
+  .body-copy strong {
     color: var(--text);
     font-weight: 600;
   }
 
-  .spacer {
-    margin-top: 1.15rem !important;
+  .credentials {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .cred-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  dt {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--text);
+    font-weight: 500;
   }
 
   @media (max-width: 768px) {
@@ -93,9 +123,9 @@
       grid-template-columns: 1fr;
       gap: 1.75rem;
     }
-    .philosophy {
-      margin-top: 1.75rem;
-      padding: 1.35rem;
+    .cred-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
     }
   }
 </style>
