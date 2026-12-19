@@ -6,66 +6,157 @@ interface Props {
   description?: string;
 }
 
-const { 
-  title = "Dardo Altobelli | Senior Software Architect",
-  description = "Portfolio of Dardo Altobelli, a Senior Software Architect with 15+ years of experience in clean architecture and creative development."
+const {
+  title = 'Dardo Altobelli | Software Engineer — Full-Stack & Systems',
+  description = 'Portfolio of Dardo Altobelli. Software Engineer & Builder focused on full-stack products, Rust/GPUI tooling, networking (CCNA), and AI-assisted workflows.',
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-    
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0a0a0a" />
+
     <!-- SEO Meta Tags -->
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    
+
     <!-- Typography: Syne and Bricolage Grotesque -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Syne:wght@400..800&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Syne:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+
     <ClientRouter />
-	</head>
-	<body>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    
-		<slot />
-	</body>
+
+    <slot />
+  </body>
 </html>
 
 <style is:global>
-	:root {
-		--bg: #0a0a0a;
-		--text: #f5f5f5;
-		--accent: #ff4d00;
+  :root {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --surface-hover: #171717;
+    --text: #f5f5f5;
+    --text-muted: rgba(245, 245, 245, 0.68);
+    --accent: #ff4d00;
+    --accent-bright: #ff6b2b;
     --accent-soft: rgba(255, 77, 0, 0.1);
+    --accent-border: rgba(255, 77, 0, 0.45);
     --font-display: 'Syne', sans-serif;
     --font-body: 'Bricolage Grotesque', sans-serif;
-    --border: rgba(245, 245, 245, 0.1);
-	}
+    --border: rgba(245, 245, 245, 0.12);
+    --border-strong: rgba(245, 245, 245, 0.24);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		background-color: var(--bg);
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    background-color: var(--bg);
     background-image: url('/noise-bg.svg');
     background-repeat: repeat;
     color: var(--text);
     font-family: var(--font-body);
     font-size-adjust: from-font;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
-	}
+  }
+
+  /* Ambient radial glow for visual depth */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20vh;
+    right: -15vw;
+    width: 60vw;
+    height: 60vw;
+    max-width: 760px;
+    max-height: 760px;
+    background: radial-gradient(circle, rgba(255, 77, 0, 0.09) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scroll-linked reading progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+      @keyframes progress-grow {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .scroll-progress {
+        animation: progress-grow auto linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    @keyframes vt-fade-out {
+      to {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes vt-fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+    }
+
+    ::view-transition-old(root) {
+      animation: vt-fade-out 0.22s ease-in both;
+    }
+
+    ::view-transition-new(root) {
+      animation: vt-fade-in 0.34s var(--ease-out-expo) both;
+    }
+  }
 
   /* Custom Scrollbar */
   ::-webkit-scrollbar {
@@ -75,55 +166,55 @@ const {
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--border);
+    background: rgba(245, 245, 245, 0.16);
     border: 2px solid var(--bg);
+    border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
   }
 
-  /* Accessibility: Skip Link */
+  /* Accessibility: Skip Link & Focus */
   .skip-link {
-    position: absolute;
+    position: fixed;
     top: -100px;
-    left: 0;
+    left: 16px;
     background: var(--accent);
     color: var(--bg);
-    padding: 1rem;
+    padding: 0.75rem 1.25rem;
     z-index: 10000;
-    transition: top 0.3s;
     font-weight: 800;
     text-transform: uppercase;
     font-family: var(--font-display);
+    font-size: 0.8rem;
+    transition: top 0.2s ease;
   }
 
   .skip-link:focus {
-    top: 0;
+    top: 12px;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 
-
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
     font-size-adjust: cap-height from-font;
     text-transform: uppercase;
     font-weight: 800;
-    line-height: 0.9;
+    line-height: 0.95;
     margin: 0;
+    text-wrap: balance;
   }
 
   a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.3s ease;
-  }
-
-  a:hover {
-    color: var(--accent);
-  }
-
-  * {
-    box-sizing: border-box;
+    transition: color 0.2s ease;
   }
 
   ::selection {
@@ -132,6 +223,8 @@ const {
   }
 
   main {
+    position: relative;
+    z-index: 1;
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 5vw;
@@ -139,82 +232,90 @@ const {
 
   @media (max-width: 768px) {
     main {
-      padding: 0 1.5rem;
+      padding: 0 1.25rem;
     }
   }
 
-  /* Animations */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform, opacity;
-  }
+  /* Motion: default visible; animate only with reduced-motion opt-in */
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-mount {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @supports (animation-timeline: view()) {
-    @keyframes reveal-in {
-      from {
+    @starting-style {
+      .animate-mount {
         opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+        transform: translateY(24px);
       }
     }
 
     .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 70%;
-      transition: none !important;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes reveal-up {
+        from {
+          opacity: 0.05;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        animation: reveal-up auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
     }
   }
 
-  .animate-mount {
+  /* Fallback state when JS marks reveal items before native view() support */
+  .reveal-js {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  }
+
+  .reveal-js.visible {
     opacity: 1;
     transform: translateY(0);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform, opacity;
-  }
-
-  @starting-style {
-    .animate-mount {
-      opacity: 0;
-      transform: translateY(30px);
-    }
   }
 </style>
 
 <script>
-  function setupScrollReveal() {
-    if (CSS.supports('animation-timeline: view()')) {
+  function setupScrollRevealFallback() {
+    // Native scroll-driven animations handle motion when supported
+    if (
+      CSS.supports('(animation-timeline: view()) and (animation-range: entry)') ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
       return;
     }
 
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
+    const targets = document.querySelectorAll('.reveal');
+    targets.forEach((el) => el.classList.add('reveal-js'));
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
         }
-      });
-    }, observerOptions);
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
 
-    const revealElements = document.querySelectorAll('.reveal');
-    revealElements.forEach(el => observer.observe(el));
+    targets.forEach((el) => observer.observe(el));
   }
 
-  // Run on every navigation (including initial load)
-  document.addEventListener('astro:page-load', setupScrollReveal);
+  document.addEventListener('astro:page-load', setupScrollRevealFallback);
 </script>

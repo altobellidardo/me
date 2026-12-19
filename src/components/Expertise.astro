@@ -1,124 +1,206 @@
 ---
-const skills = [
+const domains = [
   {
-    category: "Fullstack Ecosystem",
-    items: ["React & Vite", "FastAPI (Python)", "Node.js", "SQL & SQLAlchemy", "Styled Components", "i18n & JWT Auth"]
+    code: '01',
+    title: 'Languages',
+    items: ['TypeScript', 'JavaScript', 'Python', 'C / C++ (basics)', 'Bash (basics)'],
+    wide: false,
   },
   {
-    category: "Networking & Cloud",
-    items: ["CCNA: Switching & Routing", "CCNA: Wireless Essentials", "AWS Services", "API REST Architecture", "Network Design"]
+    code: '02',
+    title: 'Web & Product',
+    items: ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Styled Components', 'HTML5 / CSS3', 'Zustand'],
+    wide: false,
   },
   {
-    category: "Engineering Roots",
-    items: ["Arduino & C++", "C# Development", "Circuit Design", "Technical Documentation", "Systematic Debugging"]
+    code: '03',
+    title: 'Backend, APIs & Data',
+    items: [
+      'Node.js',
+      'Bun',
+      'ElysiaJS',
+      'Express',
+      'FastAPI (basics)',
+      'NestJS (basics)',
+      'REST & OpenAPI / Swagger',
+      'WebSockets',
+      'Zod',
+      'JWT / OAuth',
+      'Better Auth / Auth.js',
+      'PostgreSQL',
+      'SQLite',
+      'Supabase',
+      'Prisma',
+      'Drizzle',
+      'Redis',
+    ],
+    wide: true,
   },
   {
-    category: "Strategy & Agile",
-    items: ["Scrum Methodology", "Information Systems Eng.", "Product Lifecycle", "Continuous Integration", "Strategic Problem Solving"]
-  }
+    code: '04',
+    title: 'Infra, Networking & AI Tooling',
+    items: [
+      'Claude Code',
+      'Antigravity',
+      'Docker',
+      'Git & GitHub',
+      'CI/CD (basics)',
+      'SCRUM',
+      'Cisco CCNA 1',
+      'Cisco CCNA 2',
+    ],
+    wide: false,
+  },
+  {
+    code: '05',
+    title: 'Hardware, Electronics & IoT',
+    items: ['NodeMCU (ESP8266)', 'Arduino IDE', 'Blynk', 'KiCad', 'LTspice', 'Onshape'],
+    wide: false,
+  },
 ];
+
+const highlighted = new Set(['Claude Code', 'Antigravity']);
 ---
 
 <section id="expertise" class="reveal">
   <div class="header">
-    <h2 class="section-title">03 /<br/>Expertise</h2>
-    <p>Technical rigor applied from low-level electronics to cloud-scale web architectures.</p>
+    <h2 class="section-title">02 /<br />Expertise</h2>
+    <p>Grouped by domain — from electronics and networking to AI-assisted software engineering.</p>
   </div>
 
   <div class="expertise-grid">
-    {skills.map((group) => (
-      <div class="skill-group">
-        <h3 class="category-title">{group.category}</h3>
-        <ul class="skill-list">
-          {group.items.map((item) => (
-            <li class="skill-item">
-              <span class="dot"></span>
-              {item}
-            </li>
+    {domains.map((domain) => (
+      <article class={`domain-card ${domain.wide ? 'wide' : ''}`}>
+        <div class="domain-head">
+          <span class="domain-code">{domain.code} /</span>
+          <h3 class="category-title">{domain.title}</h3>
+        </div>
+        <ul class="pill-list">
+          {domain.items.map((item) => (
+            <li class={`pill ${highlighted.has(item) ? 'pill-accent' : ''}`}>{item}</li>
           ))}
         </ul>
-      </div>
+      </article>
     ))}
   </div>
 </section>
 
 <style>
   #expertise {
-    margin: 8rem 0;
+    margin: 7.5rem 0;
   }
 
   .header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 4rem;
+    gap: 2rem;
+    margin-bottom: 3rem;
   }
 
   .section-title {
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
     color: var(--accent);
   }
 
   .header p {
-    max-width: 400px;
-    font-size: 1.1rem;
+    max-width: 380px;
+    font-size: 0.95rem;
     text-transform: uppercase;
+    letter-spacing: 0.06em;
     font-weight: 600;
-    opacity: 0.7;
+    color: var(--text-muted);
     text-align: right;
+    margin: 0;
+    line-height: 1.45;
   }
 
   .expertise-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 3rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
     border-top: 1px solid var(--border);
-    padding-top: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  .domain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.65rem 1.75rem;
+    border-radius: 2px;
+    transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+  }
+
+  .domain-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+  }
+
+  .domain-card.wide {
+    grid-column: span 2;
+  }
+
+  .domain-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .domain-code {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.08em;
   }
 
   .category-title {
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
+    font-size: 1.25rem;
     color: var(--text);
-    letter-spacing: 0.05em;
-    position: relative;
+    letter-spacing: 0.02em;
   }
 
-  .skill-list {
+  .pill-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
-  .skill-item {
-    font-size: 1rem;
+  .pill {
+    font-size: 0.85rem;
     font-weight: 500;
-    opacity: 0.8;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.38rem 0.78rem;
+    border-radius: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .skill-item:hover {
-    opacity: 1;
+  .pill:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .pill-accent {
     color: var(--accent);
-    transform: translateX(5px);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    font-weight: 600;
   }
 
-  .dot {
-    width: 4px;
-    height: 4px;
-    background-color: var(--accent);
-    border-radius: 50%;
+  .pill-accent:hover {
+    background: var(--accent);
+    color: var(--bg);
   }
 
   @media (max-width: 768px) {
     #expertise {
-      margin: 4rem 0;
+      margin: 4.5rem 0;
     }
     .header {
       flex-direction: column;
@@ -128,19 +210,17 @@ const skills = [
     }
     .header p {
       text-align: left;
-      font-size: 0.9rem;
-    }
-    .section-title {
-      font-size: 2.5rem;
+      font-size: 0.88rem;
     }
     .expertise-grid {
       grid-template-columns: 1fr;
-      gap: 2.5rem;
-      padding-top: 2rem;
+      padding-top: 1.75rem;
     }
-    .category-title {
-      font-size: 1.25rem;
-      margin-bottom: 1.2rem;
+    .domain-card.wide {
+      grid-column: span 1;
+    }
+    .domain-card {
+      padding: 1.35rem;
     }
   }
 </style>

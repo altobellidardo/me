@@ -1,0 +1,22 @@
+---
+title: "Cuty"
+description: "Windows-first, ultra-low-resource desktop launcher built 100% in Rust with GPUI and Hexagonal Architecture."
+pubDate: 2026-12-17
+tags: ["Rust", "GPUI", "Windows", "Hexagonal Arch"]
+featured: true
+---
+
+## Overview
+
+Cuty is a Windows-first, ultra-low-resource desktop launcher built 100% in Rust with [GPUI](https://www.gpui.rs/) and Hexagonal Architecture. It stays resident in the Windows system tray and opens instantaneously via `Alt+Space`.
+
+## Key Features
+
+- **App Launcher:** Fuzzy search with matched-character highlighting, frecency ranking, cached `.ico` icons, and Win32 STA launch (`ShellExecuteExW`).
+- **Context Actions:** `Tab` actions including Run as Administrator, Open File Location, and Copy Path.
+- **Custom Quicklinks:** Create, edit, and delete Folder & Web Link shortcuts directly inside Cuty with aliases and native Windows folder picker (`Ctrl+O`).
+- **System Tray & Customization:** Configurable themes, window size, global hotkey, dimmed backdrop, glass opacity (`40%–100%`), and Windows startup toggle.
+
+## Links
+
+- **Repository**: [https://github.com/altobellidardo/cuty](https://github.com/altobellidardo/cuty)

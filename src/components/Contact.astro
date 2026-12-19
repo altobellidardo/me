@@ -4,40 +4,56 @@
 <section id="contact" class="reveal">
   <div class="editorial-grid">
     <div class="title-wrap">
-      <h2 class="section-title">05 /<br/>Contact</h2>
+      <h2 class="section-title">04 /<br />Contact</h2>
     </div>
-    
+
     <div class="content">
       <p class="cta">Let's build something that <span class="accent-text">matters</span>.</p>
-      
+
       <div class="links">
-        <a href="https://github.com/dardoaltobelli" target="_blank" class="big-link" aria-label="Visit my GitHub profile">
-          <span class="label">01 /</span> 
+        <a
+          href="https://github.com/altobellidardo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="big-link"
+          aria-label="Visit my GitHub profile"
+        >
+          <span class="label">01 /</span>
           <span class="link-text">GitHub</span>
-          <span class="hover-text" aria-hidden="true">Source Control</span>
+          <span class="hover-text" aria-hidden="true">github.com/altobellidardo ↗</span>
         </a>
-        <a href="https://linkedin.com/in/dardoaltobelli" target="_blank" class="big-link" aria-label="Connect with me on LinkedIn">
-          <span class="label">02 /</span> 
+        <a
+          href="https://linkedin.com/in/dardoaltobelli"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="big-link"
+          aria-label="Connect with me on LinkedIn"
+        >
+          <span class="label">02 /</span>
           <span class="link-text">LinkedIn</span>
-          <span class="hover-text" aria-hidden="true">Professional Network</span>
+          <span class="hover-text" aria-hidden="true">in/dardoaltobelli ↗</span>
         </a>
         <div class="email-wrapper">
-          <button 
-            id="copy-email" 
-            class="big-link email-btn" 
-            data-email="contact@dardoaltobelli.com"
+          <button
+            type="button"
+            id="copy-email"
+            class="big-link email-btn"
+            data-email="altobellidardo@gmail.com"
             aria-label="Copy my email address to clipboard"
           >
-            <span class="label">03 /</span> 
+            <span class="label">03 /</span>
             <span class="link-text">Email</span>
-            <span id="copy-feedback" class="hover-text" aria-live="polite" role="status">Copy to Clipboard</span>
+            <span id="copy-feedback" class="hover-text" aria-live="polite" role="status">
+              altobellidardo@gmail.com — Click to Copy
+            </span>
           </button>
         </div>
       </div>
 
-      <div class="footer-note">
-        <p>© {new Date().getFullYear()} Dardo Altobelli. Built with Astro & Passion.</p>
-      </div>
+      <footer class="footer-note">
+        <span>© {new Date().getFullYear()} Dardo Altobelli · Campana, Argentina</span>
+        <span>Built with Astro</span>
+      </footer>
     </div>
   </div>
 </section>
@@ -46,50 +62,49 @@
   function setupEmailCopy() {
     const copyBtn = document.getElementById('copy-email');
     const feedback = document.getElementById('copy-feedback');
-    
-    if (copyBtn && feedback) {
-      copyBtn.addEventListener('click', async () => {
-        const email = copyBtn.getAttribute('data-email');
-        if (email) {
-          try {
-            await navigator.clipboard.writeText(email);
-            const originalText = feedback.innerText;
-            feedback.innerText = "Email Copied!";
-            feedback.style.color = "var(--text)";
-            
-            setTimeout(() => {
-              feedback.innerText = originalText;
-              feedback.style.color = "";
-            }, 2000);
-          } catch (err) {
-            console.error('Failed to copy: ', err);
-          }
-        }
-      });
-    }
+    if (!copyBtn || !feedback) return;
+
+    const originalText = 'altobellidardo@gmail.com — Click to Copy';
+
+    copyBtn.onclick = async () => {
+      const email = copyBtn.getAttribute('data-email');
+      if (!email) return;
+
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = 'Email Copied ✓';
+        feedback.style.color = 'var(--accent)';
+        feedback.style.opacity = '1';
+
+        setTimeout(() => {
+          feedback.textContent = originalText;
+          feedback.style.color = '';
+          feedback.style.opacity = '';
+        }, 2000);
+      } catch {
+        feedback.textContent = email;
+      }
+    };
   }
 
-  // Init
-  setupEmailCopy();
-  // View Transitions support
-  document.addEventListener('astro:after-swap', setupEmailCopy);
+  document.addEventListener('astro:page-load', setupEmailCopy);
 </script>
 
 <style>
   #contact {
-    margin: 15rem 0 10vh 0;
+    margin: 9rem 0 4rem;
   }
 
   .editorial-grid {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .section-title {
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
     color: var(--accent);
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
   }
 
   .accent-text {
@@ -98,34 +113,31 @@
   }
 
   .cta {
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2rem, 5vw, 3.75rem);
     font-weight: 800;
-    line-height: 1.1;
-    margin-top: 0;
-    margin-bottom: 5rem;
-    max-width: 800px;
+    line-height: 1.08;
+    margin: 0 0 3.5rem;
+    max-width: 780px;
   }
 
   .links {
     display: flex;
     flex-direction: column;
     border-top: 1px solid var(--border);
-    max-width: 100%; 
   }
 
   .big-link {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 6vw, 6rem); /* Increased for vertical impact */
+    font-size: clamp(2.2rem, 5.2vw, 4.75rem);
     font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 2rem;
-    padding: 3rem 0; /* More air in vertical layout */
+    gap: 1.75rem;
+    padding: 2.25rem 0;
+    border: none;
     border-bottom: 1px solid var(--border);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: padding-left 0.35s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease;
     background: transparent;
-    border-left: none;
-    border-right: none;
     width: 100%;
     text-align: left;
     cursor: pointer;
@@ -134,14 +146,14 @@
   }
 
   .big-link:hover {
-    padding-left: 3rem;
+    padding-left: 1.75rem;
     background: var(--accent-soft);
     color: var(--accent);
   }
 
   .label {
-    font-size: 1.2rem;
-    font-weight: 400;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.1em;
     font-family: var(--font-body);
@@ -153,20 +165,21 @@
   }
 
   .hover-text {
-    font-size: 1.2rem;
+    font-size: 0.95rem;
     font-weight: 500;
     opacity: 0;
-    transform: translateX(-20px);
-    transition: all 0.4s ease;
-    color: var(--text);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    transform: translateX(-16px);
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    font-family: var(--font-body);
     pointer-events: none;
     white-space: nowrap;
   }
 
-  .big-link:hover .hover-text {
-    opacity: 0.5;
+  .big-link:hover .hover-text,
+  .big-link:focus-visible .hover-text {
+    opacity: 1;
     transform: translateX(0);
   }
 
@@ -175,31 +188,37 @@
   }
 
   .footer-note {
-    margin-top: 8rem;
-    opacity: 0.4;
-    font-size: 0.9rem;
+    margin-top: 4.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     font-weight: 600;
   }
 
-  @media (max-width: 1024px) {
-    .section-title {
-      font-size: 3rem;
+  @media (max-width: 900px) {
+    #contact {
+      margin: 5rem 0 3rem;
+    }
+    .cta {
+      margin-bottom: 2.5rem;
     }
     .big-link {
-      font-size: clamp(2rem, 8vw, 3rem);
-      padding: 2rem 0;
-      gap: 1.5rem;
+      font-size: clamp(1.85rem, 8vw, 2.75rem);
+      padding: 1.6rem 0;
+      gap: 1.15rem;
     }
     .big-link:hover {
-      padding-left: 1rem;
+      padding-left: 0.75rem;
     }
     .hover-text {
       display: none;
-    }
-    .cta {
-      margin-bottom: 3rem;
     }
   }
 </style>

@@ -2,30 +2,122 @@
 ---
 
 <section id="hero">
+  <div class="hero-top animate-mount" style="transition-delay: 0.05s;">
+    <span class="status-badge">
+      <span class="status-dot" aria-hidden="true"></span>
+      Available · Remote &amp; Argentina
+    </span>
+    <nav class="quick-nav" aria-label="Section shortcuts">
+      <a href="#projects">Projects</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
   <div class="main-title">
-    <div class="line first-name animate-mount" style="transition-delay: 0.1s;">
+    <h1 class="sr-only">Dardo Altobelli — Software Engineer, Systems &amp; AI Tooling</h1>
+    <div class="line first-name animate-mount" style="transition-delay: 0.1s;" aria-hidden="true">
       <span class="solid">DARDO</span>
-      <span class="outline" aria-hidden="true">DARDO</span>
+      <span class="outline outline-left">DARDO</span>
     </div>
-    <div class="line last-name animate-mount" style="transition-delay: 0.25s;">
+    <div class="line last-name animate-mount" style="transition-delay: 0.22s;" aria-hidden="true">
       <span class="accent">ALTOBELLI</span>
-      <span class="accent-outline" aria-hidden="true">ALTOBELLI</span>
+      <span class="accent-outline outline-right">ALTOBELLI</span>
     </div>
   </div>
-  <div class="subline animate-mount" style="transition-delay: 0.4s;">
-    <span class="tag">Software Architect</span>
-    <span class="tag">Creative Coder</span>
-    <span class="tag">Problem Solver</span>
+
+  <div class="hero-bottom animate-mount" style="transition-delay: 0.36s;">
+    <div class="subline">
+      <span class="tag">Software Engineer</span>
+      <span class="tag">Systems &amp; AI Tooling</span>
+      <span class="tag">Builder</span>
+    </div>
+
+    <a href="#projects" class="scroll-cue" aria-label="Scroll to selected projects">
+      <span>Explore Work</span>
+      <span class="cue-arrow" aria-hidden="true">↓</span>
+    </a>
   </div>
 </section>
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   #hero {
-    padding: 15vh 0;
+    min-height: 92svh;
+    padding: 2.5rem 0 4rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    overflow: visible;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 77, 0, 0.18);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes pulse-ring {
+      0%,
+      100% {
+        box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.16);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(255, 77, 0, 0.04);
+      }
+    }
+
+    .status-dot {
+      animation: pulse-ring 2.6s ease-in-out infinite;
+    }
+  }
+
+  .quick-nav {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+
+  .quick-nav a:hover {
+    color: var(--accent);
   }
 
   .main-title {
@@ -33,6 +125,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    padding: 4vh 0;
   }
 
   .line {
@@ -42,6 +135,7 @@
     line-height: 0.75;
     position: relative;
     text-transform: uppercase;
+    user-select: none;
   }
 
   .first-name {
@@ -49,7 +143,7 @@
   }
 
   .last-name {
-    margin-top: -0.1em; /* Heavy overlap */
+    margin-top: -0.1em;
     z-index: 1;
     padding-left: 0.1em;
   }
@@ -60,12 +154,12 @@
 
   .outline {
     position: absolute;
-    top: 0.05em;
-    left: 0.05em;
+    top: 0.045em;
+    left: 0.045em;
     -webkit-text-stroke: 1px var(--accent);
     color: transparent;
     z-index: -1;
-    opacity: 0.5;
+    opacity: 0.55;
   }
 
   .accent {
@@ -74,63 +168,126 @@
 
   .accent-outline {
     position: absolute;
-    top: 0.05em;
-    left: 0.05em;
+    top: 0.045em;
+    left: 0.045em;
     -webkit-text-stroke: 1px var(--text);
     color: transparent;
     z-index: -1;
-    opacity: 0.3;
+    opacity: 0.28;
+  }
+
+  /* Scroll-driven kinetic drift on the outline layers */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+      @keyframes drift-left {
+        to {
+          transform: translateX(-1.5vw);
+        }
+      }
+      @keyframes drift-right {
+        to {
+          transform: translateX(1.5vw);
+        }
+      }
+
+      .outline-left {
+        animation: drift-left auto linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0vh 80vh;
+      }
+
+      .outline-right {
+        animation: drift-right auto linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0vh 80vh;
+      }
+    }
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
   }
 
   .subline {
-    margin-top: 5rem;
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
     flex-wrap: wrap;
-    z-index: 3;
   }
 
   .tag {
-    background: var(--bg);
-    border: 1px solid var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
     color: var(--accent);
-    padding: 0.5rem 1.2rem;
-    font-size: 0.8rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.76rem;
     text-transform: uppercase;
     font-weight: 700;
     border-radius: 2px;
-    letter-spacing: 0.15em;
-    transition: all 0.3s ease;
+    letter-spacing: 0.14em;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
 
   .tag:hover {
     background: var(--accent);
     color: var(--bg);
+    transform: translateY(-2px);
+  }
+
+  .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .scroll-cue:hover {
+    color: var(--accent);
+  }
+
+  .cue-arrow {
+    font-size: 1.05rem;
+    color: var(--accent);
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+
+  .scroll-cue:hover .cue-arrow {
+    transform: translateY(4px);
   }
 
   @media (max-width: 768px) {
     #hero {
-      padding: 12vh 0 8vh 0;
+      min-height: 82svh;
+      padding: 1.75rem 0 2.5rem;
+    }
+    .quick-nav {
+      gap: 1rem;
+      font-size: 0.72rem;
     }
     .line {
       font-size: clamp(3.5rem, 15vw, 6rem);
       line-height: 0.85;
-    }
-    .outline, .accent-outline {
-      top: 0.03em;
-      left: 0.03em;
     }
     .last-name {
       padding-left: 0;
       margin-top: -0.05em;
     }
     .subline {
-      margin-top: 2.5rem;
       gap: 0.5rem;
     }
     .tag {
-      padding: 0.4rem 0.8rem;
-      font-size: 0.7rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.68rem;
     }
   }
 </style>
