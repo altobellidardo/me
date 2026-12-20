@@ -1,0 +1,475 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const sortedProjects = projects.sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return b.data.pubDate.getTime() - a.data.pubDate.getTime();
+});
+
+const items = [
+  ...sortedProjects.map((project) => ({
+    group: 'Projects',
+    label: project.data.title,
+    hint: project.data.tags.slice(0, 3).join(' · '),
+    href: `/projects/${project.id}`,
+    external: false,
+    action: '',
+    keywords: `${project.data.title} ${project.data.tags.join(' ')} ${project.data.description}`.toLowerCase(),
+  })),
+  ...sortedProjects
+    .filter((p) => p.data.demoUrl)
+    .map((project) => ({
+      group: 'Live Demos',
+      label: `${project.data.title} — Live Demo`,
+      hint: project.data.demoUrl!.replace(/^https?:\/\//, ''),
+      href: project.data.demoUrl!,
+      external: true,
+      action: '',
+      keywords: `demo live ${project.data.title}`.toLowerCase(),
+    })),
+  { group: 'Navigate', label: 'About', hint: '01 / Background & credentials', href: '/#about', external: false, action: '', keywords: 'about bio education utn inet ccna' },
+  { group: 'Navigate', label: 'Expertise', hint: '02 / Technical domains', href: '/#expertise', external: false, action: '', keywords: 'expertise stack skills rust typescript claude antigravity' },
+  { group: 'Navigate', label: 'Projects', hint: '03 / Selected GitHub builds', href: '/#projects', external: false, action: '', keywords: 'projects github work' },
+  { group: 'Navigate', label: 'Contact', hint: '04 / Email & links', href: '/#contact', external: false, action: '', keywords: 'contact email hire' },
+  { group: 'Actions', label: 'Copy Email', hint: 'altobellidardo@gmail.com', href: '', external: false, action: 'copy-email', keywords: 'copy email mail contact' },
+  { group: 'Actions', label: 'Open GitHub', hint: 'github.com/altobellidardo', href: 'https://github.com/altobellidardo', external: true, action: '', keywords: 'github repos code' },
+  { group: 'Actions', label: 'Open LinkedIn', hint: 'in/dardoaltobelli', href: 'https://linkedin.com/in/dardoaltobelli', external: true, action: '', keywords: 'linkedin profile network' },
+];
+---
+
+<button
+  type="button"
+  id="cmd-trigger"
+  class="cmd-trigger"
+  data-open-cmd
+  aria-label="Search commands (Ctrl+K)"
+  aria-keyshortcuts="Control+K Meta+K"
+>
+  Search
+</button>
+
+<dialog id="cmd-dialog" class="cmd-dialog" aria-label="Command palette">
+  <div class="cmd-shell">
+    <div class="cmd-header">
+      <span class="cmd-prefix" aria-hidden="true">›</span>
+      <input
+        id="cmd-input"
+        type="text"
+        class="cmd-input"
+        placeholder="Jump to a project, demo, or action..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search commands"
+      />
+      <button type="button" id="cmd-close" class="cmd-close" aria-label="Close command palette">
+        Esc
+      </button>
+    </div>
+
+    <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Commands">
+      {items.map((item, i) => (
+        <button
+          type="button"
+          class="cmd-item"
+          role="option"
+          aria-selected="false"
+          data-index={i}
+          data-group={item.group}
+          data-href={item.href}
+          data-external={String(item.external)}
+          data-action={item.action}
+          data-keywords={item.keywords}
+        >
+          <span class="cmd-item-main">
+            <span class="cmd-item-group">{item.group}</span>
+            <span class="cmd-item-label">{item.label}</span>
+          </span>
+          <span class="cmd-item-hint">{item.hint}</span>
+        </button>
+      ))}
+      <p id="cmd-empty" class="cmd-empty" hidden>No matching commands.</p>
+    </div>
+
+    <div class="cmd-footer">
+      <span id="cmd-status" aria-live="polite">cuty-style launcher</span>
+      <span class="cmd-hints">
+        <kbd>↑↓</kbd> navigate · <kbd>↵</kbd> open · <kbd>esc</kbd> close
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  function setupCommandPalette() {
+    const dialog = document.getElementById('cmd-dialog') as HTMLDialogElement | null;
+    const closeBtn = document.getElementById('cmd-close');
+    const input = document.getElementById('cmd-input') as HTMLInputElement | null;
+    const list = document.getElementById('cmd-list');
+    const empty = document.getElementById('cmd-empty');
+    const status = document.getElementById('cmd-status');
+    if (!dialog || !closeBtn || !input || !list || !empty || !status) return;
+
+    const allItems = Array.from(list.querySelectorAll<HTMLButtonElement>('.cmd-item'));
+    let activeIdx = 0;
+
+    const visibleItems = () => allItems.filter((el) => !el.hidden);
+
+    const setActive = (nextIdx: number) => {
+      const items = visibleItems();
+      if (!items.length) return;
+      activeIdx = (nextIdx + items.length) % items.length;
+      allItems.forEach((el) => {
+        el.classList.remove('active');
+        el.setAttribute('aria-selected', 'false');
+      });
+      const current = items[activeIdx];
+      current.classList.add('active');
+      current.setAttribute('aria-selected', 'true');
+      current.scrollIntoView({ block: 'nearest' });
+    };
+
+    const filter = () => {
+      const q = input.value.trim().toLowerCase();
+      let count = 0;
+      for (const el of allItems) {
+        const kw = el.dataset.keywords ?? '';
+        const show = !q || kw.includes(q);
+        el.hidden = !show;
+        if (show) count++;
+      }
+      empty.hidden = count > 0;
+      if (count > 0) setActive(0);
+    };
+
+    const open = () => {
+      if (!dialog.open) {
+        input.value = '';
+        status.textContent = 'cuty-style launcher';
+        filter();
+        dialog.showModal();
+        requestAnimationFrame(() => input.focus());
+      }
+    };
+
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    const run = async (el: HTMLButtonElement) => {
+      const action = el.dataset.action;
+      const href = el.dataset.href;
+      const external = el.dataset.external === 'true';
+
+      if (action === 'copy-email') {
+        try {
+          await navigator.clipboard.writeText('altobellidardo@gmail.com');
+          status.textContent = 'Copied altobellidardo@gmail.com ✓';
+          status.classList.add('status-accent');
+          setTimeout(() => {
+            status.classList.remove('status-accent');
+            close();
+          }, 900);
+        } catch {
+          status.textContent = 'altobellidardo@gmail.com';
+        }
+        return;
+      }
+
+      if (href) {
+        close();
+        if (external) {
+          window.open(href, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = href;
+        }
+      }
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-open-cmd]').forEach((btn) => {
+      btn.onclick = open;
+    });
+    closeBtn.onclick = close;
+    input.oninput = filter;
+
+    // Click backdrop outside shell closes dialog
+    dialog.onclick = (e) => {
+      if (e.target === dialog) close();
+    };
+
+    allItems.forEach((el) => {
+      el.onclick = () => run(el);
+      el.onpointerenter = () => {
+        const idx = visibleItems().indexOf(el);
+        if (idx >= 0) setActive(idx);
+      };
+    });
+
+    input.onkeydown = (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActive(activeIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActive(activeIdx - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const current = visibleItems()[activeIdx];
+        if (current) run(current);
+      }
+    };
+
+    // Update OS shortcut hint label once
+    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform);
+    if (isMac) {
+      document.querySelectorAll<HTMLElement>('[data-cmd-kbd]').forEach((kbd) => {
+        kbd.textContent = '⌘ K';
+      });
+    }
+
+    // Replace previous global keydown listener across View Transitions
+    const win = window as unknown as { __cmdKeyHandler?: (e: KeyboardEvent) => void };
+    if (win.__cmdKeyHandler) {
+      window.removeEventListener('keydown', win.__cmdKeyHandler);
+    }
+    win.__cmdKeyHandler = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) close();
+        else open();
+      }
+    };
+    window.addEventListener('keydown', win.__cmdKeyHandler);
+  }
+
+  document.addEventListener('astro:page-load', setupCommandPalette);
+</script>
+
+<style>
+  .cmd-trigger {
+    position: fixed;
+    right: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0.28rem 0.62rem;
+    background: color-mix(in srgb, var(--bg) 58%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: var(--font-index);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out-expo);
+  }
+
+  .cmd-trigger:hover,
+  .cmd-trigger:focus-visible {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+  }
+
+  .cmd-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    width: min(620px, calc(100vw - 2rem));
+    max-width: none;
+    margin: 12vh auto auto;
+    overflow: visible;
+  }
+
+  .cmd-dialog::backdrop {
+    background: rgba(5, 5, 5, 0.76);
+    backdrop-filter: blur(6px);
+  }
+
+  .cmd-shell {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+  }
+
+  .cmd-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cmd-prefix {
+    color: var(--accent);
+    font-size: 1.35rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .cmd-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    min-width: 0;
+  }
+
+  .cmd-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .cmd-close {
+    font-family: var(--font-index);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.5rem;
+    border-radius: 2px;
+    cursor: pointer;
+    min-height: 30px;
+  }
+
+  .cmd-close:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .cmd-list {
+    max-height: min(55vh, 380px);
+    overflow-y: auto;
+    padding: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .cmd-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 0.68rem 0.85rem;
+    color: var(--text);
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .cmd-item[hidden] {
+    display: none;
+  }
+
+  .cmd-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .cmd-item-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .cmd-item-group {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    flex-shrink: 0;
+    min-width: 82px;
+  }
+
+  .cmd-item-label {
+    font-size: 0.94rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cmd-item-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
+  }
+
+  .cmd-empty {
+    margin: 0;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .cmd-empty[hidden] {
+    display: none;
+  }
+
+  .cmd-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 1.1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: var(--bg);
+  }
+
+  .cmd-footer .status-accent {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .cmd-hints kbd {
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 600;
+    padding: 0.05rem 0.28rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .cmd-trigger {
+      right: 0.9rem;
+      bottom: 0.9rem;
+    }
+    .cmd-item-hint,
+    .cmd-hints {
+      display: none;
+    }
+    .cmd-item-group {
+      min-width: 62px;
+    }
+  }
+</style>

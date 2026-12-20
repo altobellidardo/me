@@ -14,17 +14,16 @@
     </nav>
   </div>
 
-  <div class="main-title">
-    <h1 class="sr-only">Dardo Altobelli — Software Engineer, Systems &amp; AI Tooling</h1>
-    <div class="line first-name animate-mount" style="transition-delay: 0.1s;" aria-hidden="true">
+  <h1 class="main-title">
+    <span class="line first-name animate-mount" style="transition-delay: 0.1s;">
       <span class="solid">DARDO</span>
-      <span class="outline outline-left">DARDO</span>
-    </div>
-    <div class="line last-name animate-mount" style="transition-delay: 0.22s;" aria-hidden="true">
+      <span class="outline outline-left" aria-hidden="true">DARDO</span>
+    </span>
+    <span class="line last-name animate-mount" style="transition-delay: 0.22s;">
       <span class="accent">ALTOBELLI</span>
-      <span class="accent-outline outline-right">ALTOBELLI</span>
-    </div>
-  </div>
+      <span class="accent-outline outline-right" aria-hidden="true">ALTOBELLI</span>
+    </span>
+  </h1>
 
   <div class="hero-bottom animate-mount" style="transition-delay: 0.36s;">
     <div class="hero-pitch">
@@ -57,18 +56,6 @@
 </section>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
   #hero {
     min-height: 92svh;
     padding: 2.5rem 0 4rem;
@@ -133,6 +120,13 @@
     flex-direction: column;
     width: 100%;
     padding: 4vh 0;
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.75;
+    font-size: inherit;
+    text-wrap: nowrap;
   }
 
   .line {

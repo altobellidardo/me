@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import CommandPalette from '@/components/CommandPalette.astro';
 
 interface Props {
   title?: string;
@@ -42,10 +43,10 @@ const {
     <ClientRouter />
   </head>
   <body>
-    <div class="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
     <slot />
+    <CommandPalette />
   </body>
 </html>
 
@@ -105,38 +106,7 @@ const {
     z-index: 0;
   }
 
-  /* Scroll-linked reading progress bar */
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-    z-index: 1000;
-    pointer-events: none;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    /* Include animation-range: entry to exclude browsers with only partial scroll-timeline support */
-    @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
-      @keyframes progress-grow {
-        from {
-          transform: scaleX(0);
-        }
-        to {
-          transform: scaleX(1);
-        }
-      }
-
-      .scroll-progress {
-        animation: progress-grow auto linear both;
-        animation-timeline: scroll(root);
-      }
-    }
-
     @view-transition {
       navigation: auto;
     }

@@ -1,0 +1,99 @@
+---
+---
+
+<div id="telemetry-bar" class="telemetry" aria-label="Page performance metrics">
+  <span class="tel-item">
+    <span class="tel-label">Load</span>
+    <span id="tel-load" class="tel-value">—</span>
+  </span>
+  <span class="tel-sep" aria-hidden="true">·</span>
+  <span class="tel-item">
+    <span class="tel-label">HTML</span>
+    <span id="tel-size" class="tel-value">—</span>
+  </span>
+  <span class="tel-sep" aria-hidden="true">·</span>
+  <span class="tel-item">
+    <span class="tel-label">DOM</span>
+    <span id="tel-dom" class="tel-value">—</span>
+  </span>
+  <span class="tel-sep" aria-hidden="true">·</span>
+  <span class="tel-item">
+    <span class="tel-value tel-accent">0 JS frameworks</span>
+  </span>
+</div>
+
+<script>
+  function updateTelemetry() {
+    const loadEl = document.getElementById('tel-load');
+    const sizeEl = document.getElementById('tel-size');
+    const domEl = document.getElementById('tel-dom');
+    if (!loadEl || !sizeEl || !domEl) return;
+
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav) {
+      const total = nav.loadEventEnd > 0 ? nav.loadEventEnd - nav.startTime : nav.domContentLoadedEventEnd - nav.startTime;
+      if (total > 0) {
+        loadEl.textContent = total < 1000 ? `${Math.round(total)} ms` : `${(total / 1000).toFixed(2)} s`;
+      }
+
+      const bytes = nav.transferSize || nav.decodedBodySize;
+      if (bytes > 0) {
+        sizeEl.textContent = `${(bytes / 1024).toFixed(1)} KB`;
+      }
+    }
+
+    domEl.textContent = `${document.getElementsByTagName('*').length} nodes`;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(updateTelemetry);
+    } else {
+      window.addEventListener('load', () => requestAnimationFrame(updateTelemetry), { once: true });
+    }
+  });
+</script>
+
+<style>
+  .telemetry {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 2px;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    max-width: 100%;
+  }
+
+  .tel-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .tel-label {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .tel-value {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tel-accent {
+    color: var(--accent);
+  }
+
+  .tel-sep {
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+</style>
