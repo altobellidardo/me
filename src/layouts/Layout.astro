@@ -300,4 +300,12 @@ const {
   }
 
   document.addEventListener('astro:page-load', setupScrollRevealFallback);
+
+  document.addEventListener('astro:before-preparation', () => {
+    try {
+      sessionStorage.setItem('prevPath', window.location.pathname);
+    } catch {
+      // ignore storage errors
+    }
+  });
 </script>

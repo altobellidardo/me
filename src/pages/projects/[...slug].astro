@@ -483,7 +483,13 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     const backLink = document.querySelector<HTMLAnchorElement>('[data-back-projects]');
     if (backLink) {
       backLink.onclick = (e) => {
-        if (window.history.length > 1) {
+        let cameFromHome = false;
+        try {
+          cameFromHome = sessionStorage.getItem('prevPath') === '/';
+        } catch {
+          cameFromHome = false;
+        }
+        if (cameFromHome && window.history.length > 1) {
           e.preventDefault();
           window.history.back();
         }

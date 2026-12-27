@@ -1,4 +1,4 @@
-# Dardo Altobelli | Senior Software Architect & Creative Developer
+# Dardo Altobelli | Software Engineer — Full-Stack & Systems
 
 Este es mi portfolio personal, diseñado con una estética técnica/brutalista que refleja mi enfoque en la arquitectura de software limpia y el desarrollo creativo.
 
