@@ -52,6 +52,18 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
             </span>
           </button>
         </div>
+        <div class="big-link cv-row" role="group" aria-label="Download CV">
+          <span class="label">04 /</span>
+          <span class="link-text">CV</span>
+          <div class="cv-links">
+            <a href="/cv/Dardo-Altobelli-CV-EN.pdf" download class="cv-btn" aria-label="Download CV in English (PDF)">
+              EN (PDF) ↓
+            </a>
+            <a href="/cv/Dardo-Altobelli-CV-ES.pdf" download class="cv-btn" aria-label="Download CV in Spanish (PDF)">
+              ES (PDF) ↓
+            </a>
+          </div>
+        </div>
       </div>
 
       <footer class="footer-note">
@@ -210,6 +222,47 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
 
   .email-wrapper {
     width: 100%;
+  }
+
+  .cv-row {
+    cursor: default;
+  }
+
+  .cv-row:hover {
+    padding-left: 0;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .cv-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-left: auto;
+  }
+
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-index);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cv-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
   }
 
   .footer-note {

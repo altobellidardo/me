@@ -1,4 +1,11 @@
 ---
+const metrics = [
+  { value: '1ST', label: 'National Electronics Olympiad · INET 2024' },
+  { value: 'v2.0', label: 'Published Rust crate on crates.io' },
+  { value: '200H', label: 'Remote Full-Stack Internship · MecanTronic' },
+  { value: 'EU', label: 'Italian Passport · No visa needed' },
+];
+
 const credentials = [
   { label: 'Experience', value: 'Full Stack Dev Intern · MecanTronic (Remote · 2024 · 200h)' },
   { label: 'Achievement', value: '1st Place · National Electronics Olympiad (INET 2024)' },
@@ -27,6 +34,15 @@ const credentials = [
         <strong>Claude Code</strong> and <strong>Antigravity</strong> to ship faster without
         sacrificing clarity.
       </p>
+
+      <div class="metrics-strip" aria-label="Key milestones">
+        {metrics.map((m) => (
+          <div class="metric-cell">
+            <span class="metric-value">{m.value}</span>
+            <span class="metric-label">{m.label}</span>
+          </div>
+        ))}
+      </div>
 
       <dl class="credentials">
         {credentials.map((item) => (
@@ -87,6 +103,39 @@ const credentials = [
     font-weight: 600;
   }
 
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 0;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
   .credentials {
     margin: 0;
     border-top: 1px solid var(--border);
@@ -123,6 +172,10 @@ const credentials = [
     .editorial-grid {
       grid-template-columns: 1fr;
       gap: 1.75rem;
+    }
+    .metrics-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 1rem;
     }
     .cred-row {
       grid-template-columns: 1fr;
