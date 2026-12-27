@@ -5,9 +5,50 @@ import About from '@/components/About.astro';
 import Expertise from '@/components/Expertise.astro';
 import Projects from '@/components/Projects.astro';
 import Contact from '@/components/Contact.astro';
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://altobelli.vercel.app';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Dardo Altobelli',
+      url: siteUrl,
+      jobTitle: 'Software Engineer',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Campana',
+        addressCountry: 'AR',
+      },
+      sameAs: [
+        'https://github.com/altobellidardo',
+        'https://linkedin.com/in/dardoaltobelli',
+      ],
+      knowsAbout: [
+        'TypeScript',
+        'Rust',
+        'GPUI',
+        'Next.js',
+        'Astro',
+        'Systems Engineering',
+        'Networking',
+        'Electronics',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Dardo Altobelli — Portfolio',
+      author: { '@id': `${siteUrl}/#person` },
+    },
+  ],
+};
 ---
 
-<Layout>
+<Layout jsonLd={jsonLd}>
   <main id="main-content">
     <Hero />
     <About />

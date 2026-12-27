@@ -4,12 +4,11 @@ import { glob } from 'astro/loaders';
 
 const projects = defineCollection({
   loader: glob({ base: './src/data/projects', pattern: '**/*.md' }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       title: z.string(),
       description: z.string(),
       pubDate: z.date(),
-      image: image().optional(),
       previewImage: z.string().optional(),
       previewAlt: z.string().optional(),
       repoUrl: z.string().url().optional(),

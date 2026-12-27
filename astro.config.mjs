@@ -1,18 +1,37 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-
+import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // Replace with your final domain
   site: 'https://altobelli.vercel.app',
 
   compressHTML: true,
 
   build: {
-    inlineStylesheets: 'always'
+    inlineStylesheets: 'auto',
   },
 
-  integrations: [sitemap()]
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Bricolage Grotesque',
+      cssVariable: '--font-bricolage',
+      weights: ['200 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Syne',
+      cssVariable: '--font-syne',
+      weights: ['400 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+  ],
+
+  integrations: [sitemap()],
 });

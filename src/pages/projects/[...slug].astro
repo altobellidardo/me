@@ -26,21 +26,56 @@ export async function getStaticPaths() {
 const { entry, nextEntry, index } = Astro.props;
 const { Content } = await render(entry);
 const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.data.repoUrl);
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://altobelli.vercel.app';
+const pageUrl = `${siteUrl}/projects/${entry.id}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${siteUrl}/#projects` },
+        { '@type': 'ListItem', position: 3, name: entry.data.title, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      name: entry.data.title,
+      description: entry.data.description,
+      url: pageUrl,
+      dateModified: entry.data.pubDate.toISOString().slice(0, 10),
+      ...(entry.data.repoUrl ? { codeRepository: entry.data.repoUrl } : {}),
+      ...(entry.data.previewImage ? { image: `${siteUrl}${entry.data.previewImage}` } : {}),
+      keywords: entry.data.tags.join(', '),
+      author: {
+        '@type': 'Person',
+        name: 'Dardo Altobelli',
+        url: siteUrl,
+      },
+    },
+  ],
+};
 ---
 
-<Layout title={`${entry.data.title} | Dardo Altobelli`} description={entry.data.description}>
+<Layout
+  title={`${entry.data.title} | Dardo Altobelli`}
+  description={entry.data.description}
+  jsonLd={jsonLd}
+>
   <main id="main-content" class="project-page">
-    <header class="project-header" transition:name={`card-${entry.id}`}>
+    <header class="project-header">
       <a href="/#projects" class="back-link" data-back-projects aria-label="Back to projects">
         <span class="arrow" aria-hidden="true">←</span>
         <span>Back to Projects</span>
       </a>
 
       <div class="title-row">
-        <span class="project-index" transition:name={`num-${entry.id}`}>
+        <span class="project-index">
           {String(index + 1).padStart(2, '0')} /
         </span>
-        <h1 class="project-title" transition:name={`title-${entry.id}`}>
+        <h1 class="project-title">
           {entry.data.title}
         </h1>
       </div>
@@ -168,8 +203,10 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     transition: transform 0.2s var(--ease-out-expo);
   }
 
-  .back-link:hover .arrow {
-    transform: translateX(-4px);
+  @media (hover: hover) and (pointer: fine) {
+    .back-link:hover .arrow {
+      transform: translateX(-4px);
+    }
   }
 
   .title-row {
@@ -214,9 +251,9 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.55rem 1.15rem;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-control);
     background: var(--bg);
     color: var(--text);
     font-size: 0.78rem;
@@ -224,7 +261,11 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     text-transform: uppercase;
     letter-spacing: 0.1em;
     border-radius: 2px;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-out);
+  }
+
+  .action-btn:active {
+    transform: scale(0.97);
   }
 
   .action-btn:hover {
@@ -428,14 +469,9 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     gap: 1rem;
     padding: 1.5rem 1.75rem;
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-control);
     border-radius: 2px;
     transition: border-color 0.2s ease, transform 0.25s var(--ease-out-expo);
-  }
-
-  .next-link:hover {
-    border-color: var(--accent-border);
-    transform: translateY(-2px);
   }
 
   .next-title {
@@ -452,8 +488,24 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     transition: transform 0.25s var(--ease-out-expo);
   }
 
-  .next-link:hover .next-arrow {
-    transform: translateX(6px);
+  @media (hover: hover) and (pointer: fine) {
+    .next-link:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .next-link:hover .next-arrow {
+      transform: translateX(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .next-link:hover,
+    .next-link:hover .next-arrow,
+    .back-link:hover .arrow,
+    .action-btn:active {
+      transform: none;
+    }
   }
 
   @media (max-width: 720px) {
@@ -496,13 +548,10 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
       };
     }
 
-    const projectContent = document.querySelector('.project-content');
-    if (!projectContent) return;
-
-    projectContent.querySelectorAll('a').forEach((link) => {
-      if (link.hostname !== window.location.hostname && link.href.startsWith('http')) {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
+    document.querySelectorAll<HTMLAnchorElement>('.project-content a[href^="http"]').forEach((link) => {
+      if (link.hostname !== window.location.hostname) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
       }
     });
   });

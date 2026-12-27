@@ -36,6 +36,8 @@ const items = [
   { group: 'Navigate', label: 'Expertise', hint: '03 / Technical domains', href: '/#expertise', external: false, action: '', keywords: 'expertise stack skills rust typescript claude antigravity' },
   { group: 'Navigate', label: 'Contact', hint: '04 / Email & links', href: '/#contact', external: false, action: '', keywords: 'contact email hire' },
   { group: 'Actions', label: 'Copy Email', hint: 'altobellidardo@gmail.com', href: '', external: false, action: 'copy-email', keywords: 'copy email mail contact' },
+  { group: 'Actions', label: 'Download CV (EN)', hint: 'PDF · English', href: '/cv/Dardo-Altobelli-CV-EN.pdf', external: true, action: '', keywords: 'cv resume pdf english download' },
+  { group: 'Actions', label: 'Download CV (ES)', hint: 'PDF · Español', href: '/cv/Dardo-Altobelli-CV-ES.pdf', external: true, action: '', keywords: 'cv resume curriculum pdf spanish español download' },
   { group: 'Actions', label: 'Open GitHub', hint: 'github.com/altobellidardo', href: 'https://github.com/altobellidardo', external: true, action: '', keywords: 'github repos code' },
   { group: 'Actions', label: 'Open LinkedIn', hint: 'in/dardoaltobelli', href: 'https://linkedin.com/in/dardoaltobelli', external: true, action: '', keywords: 'linkedin profile network' },
 ];
@@ -52,7 +54,7 @@ const items = [
   Search
 </button>
 
-<dialog id="cmd-dialog" class="cmd-dialog" aria-label="Command palette">
+<dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-label="Command palette">
   <div class="cmd-shell">
     <div class="cmd-header">
       <span class="cmd-prefix" aria-hidden="true">›</span>
@@ -60,6 +62,10 @@ const items = [
         id="cmd-input"
         type="text"
         class="cmd-input"
+        role="combobox"
+        aria-expanded="true"
+        aria-autocomplete="list"
+        aria-controls="cmd-list"
         placeholder="Jump to a project, demo, or action..."
         autocomplete="off"
         spellcheck="false"
@@ -74,6 +80,7 @@ const items = [
       {items.map((item, i) => (
         <button
           type="button"
+          id={`cmd-opt-${i}`}
           class="cmd-item"
           role="option"
           aria-selected="false"
@@ -122,7 +129,10 @@ const items = [
 
     const setActive = (nextIdx: number) => {
       const items = visibleItems();
-      if (!items.length) return;
+      if (!items.length) {
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
       activeIdx = (nextIdx + items.length) % items.length;
       allItems.forEach((el) => {
         el.classList.remove('active');
@@ -131,6 +141,7 @@ const items = [
       const current = items[activeIdx];
       current.classList.add('active');
       current.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', current.id);
       current.scrollIntoView({ block: 'nearest' });
     };
 
@@ -144,7 +155,13 @@ const items = [
         if (show) count++;
       }
       empty.hidden = count > 0;
+      if (q) {
+        status.textContent = count === 1 ? '1 match' : `${count} matches`;
+      } else {
+        status.textContent = 'cuty-style launcher';
+      }
       if (count > 0) setActive(0);
+      else input.removeAttribute('aria-activedescendant');
     };
 
     const open = () => {
@@ -197,10 +214,20 @@ const items = [
     closeBtn.onclick = close;
     input.oninput = filter;
 
-    // Click backdrop outside shell closes dialog
-    dialog.onclick = (e) => {
-      if (e.target === dialog) close();
-    };
+    // Progressive enhancement fallback for browsers without <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.onpointerdown = (e) => {
+        pressedOutside = outside(e);
+      };
+      dialog.onpointerup = (e) => {
+        if (pressedOutside && outside(e)) close();
+      };
+    }
 
     allItems.forEach((el) => {
       el.onclick = () => run(el);
@@ -223,14 +250,6 @@ const items = [
         if (current) run(current);
       }
     };
-
-    // Update OS shortcut hint label once
-    const isMac = /Mac|iPhone|iPad/i.test(navigator.platform);
-    if (isMac) {
-      document.querySelectorAll<HTMLElement>('[data-cmd-kbd]').forEach((kbd) => {
-        kbd.textContent = '⌘ K';
-      });
-    }
 
     // Replace previous global keydown listener across View Transitions
     const win = window as unknown as { __cmdKeyHandler?: (e: KeyboardEvent) => void };
@@ -265,7 +284,7 @@ const items = [
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: var(--accent);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-control);
     border-radius: 2px;
     font-family: var(--font-index);
     font-size: 0.72rem;
@@ -273,14 +292,31 @@ const items = [
     letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out-expo);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ease-out);
   }
 
-  .cmd-trigger:hover,
+  .cmd-trigger:active {
+    transform: scale(0.96);
+  }
+
   .cmd-trigger:focus-visible {
     background: color-mix(in srgb, var(--bg) 82%, transparent);
     border-color: var(--accent-border);
-    transform: translateY(-1px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cmd-trigger:hover {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cmd-trigger:hover,
+    .cmd-trigger:active {
+      transform: none;
+    }
   }
 
   .cmd-dialog {
@@ -294,9 +330,15 @@ const items = [
     overflow: visible;
   }
 
+  .cmd-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
   .cmd-dialog::backdrop {
     background: var(--backdrop-dark);
     backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   .cmd-shell {
@@ -345,22 +387,24 @@ const items = [
     letter-spacing: 0.08em;
     color: var(--text-muted);
     background: var(--bg);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-control);
     padding: 0.4rem 0.7rem;
     border-radius: 2px;
     cursor: pointer;
-    min-height: 40px;
+    min-height: 44px;
     min-width: 44px;
   }
 
   .cmd-close:hover {
     color: var(--text);
-    border-color: var(--border-strong);
+    border-color: var(--accent-border);
   }
 
   .cmd-list {
     max-height: min(55vh, 380px);
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--surface);
     padding: 0.45rem;
     display: flex;
     flex-direction: column;

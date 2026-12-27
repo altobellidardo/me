@@ -158,22 +158,16 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
     display: flex;
     align-items: center;
     gap: 1.75rem;
-    padding: 2.25rem 0;
+    padding: 2.25rem 0.5rem;
     border: none;
     border-bottom: 1px solid var(--border);
-    transition: padding-left 0.35s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
     background: transparent;
     width: 100%;
     text-align: left;
     cursor: pointer;
     color: var(--text);
     overflow: hidden;
-  }
-
-  .big-link:hover {
-    padding-left: 1.75rem;
-    background: var(--accent-soft);
-    color: var(--accent);
   }
 
   .label {
@@ -183,10 +177,24 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
     letter-spacing: 0.1em;
     font-family: var(--font-body);
     flex-shrink: 0;
+    transition: transform 0.3s var(--ease-out-expo);
   }
 
   .link-text {
     flex-shrink: 0;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .big-link:not(.cv-row):hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .big-link:not(.cv-row):hover .label,
+    .big-link:not(.cv-row):hover .link-text {
+      transform: translateX(0.9rem);
+    }
   }
 
   .hover-text {
@@ -227,12 +235,6 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
     cursor: default;
   }
 
-  .cv-row:hover {
-    padding-left: 0;
-    background: transparent;
-    color: var(--text);
-  }
-
   .cv-links {
     display: inline-flex;
     flex-wrap: wrap;
@@ -255,7 +257,11 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
     letter-spacing: 0.1em;
     text-transform: uppercase;
     border-radius: 2px;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease-out);
+  }
+
+  .cv-btn:active {
+    transform: scale(0.97);
   }
 
   .cv-btn:hover {
@@ -295,7 +301,7 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
 
   @media (max-width: 900px) {
     #contact {
-      margin: 5rem 0 3rem;
+      margin: 5rem 0 2rem;
     }
     .cta {
       margin-bottom: 2.5rem;
@@ -304,9 +310,7 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
       font-size: clamp(1.85rem, 8vw, 2.75rem);
       padding: 1.6rem 0;
       gap: 1.15rem;
-    }
-    .big-link:hover {
-      padding-left: 0.75rem;
+      flex-wrap: wrap;
     }
     .hover-text {
       display: block;
@@ -315,8 +319,16 @@ import TelemetryBar from '@/components/TelemetryBar.astro';
       font-size: 0.78rem;
       margin-left: auto;
     }
-    .big-link {
-      flex-wrap: wrap;
+    .footer-note {
+      padding-bottom: 4.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .big-link:not(.cv-row):hover .label,
+    .big-link:not(.cv-row):hover .link-text,
+    .cv-btn:active {
+      transform: none;
     }
   }
 </style>

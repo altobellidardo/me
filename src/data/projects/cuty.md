@@ -24,7 +24,7 @@ Cuty is a Windows-first, ultra-low-resource desktop launcher built 100% in Rust 
 
 ## Architecture
 
-![Cuty hexagonal architecture diagram](/projects/cuty-architecture.png)
+![Cuty hexagonal architecture diagram](/projects/cuty-architecture.webp)
 
 ## Trade-offs & Key Decisions
 

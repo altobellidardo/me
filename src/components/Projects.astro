@@ -30,22 +30,19 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
       const isReverse = index % 2 === 1;
       const figCaption = `FIG. ${idx} — ${project.data.title.toUpperCase()} · ${project.data.category ?? 'SYSTEM'}`;
       return (
-        <article
-          class={`showcase-plate ${isReverse ? 'reverse' : ''}`}
-          transition:name={`card-${project.id}`}
-        >
+        <article class={`showcase-plate ${isReverse ? 'reverse' : ''}`}>
           <div class="plate-spotlight" aria-hidden="true"></div>
 
           <div class="plate-info">
             <div class="plate-top">
-              <span class="number" transition:name={`num-${project.id}`}>{idx} /</span>
+              <span class="number">{idx} /</span>
               <span class="badge-featured">{project.data.category ?? 'Featured'}</span>
               <span class="badge-year">
                 {project.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
               </span>
             </div>
 
-            <h3 transition:name={`title-${project.id}`}>{project.data.title}</h3>
+            <h3>{project.data.title}</h3>
             <p class="plate-desc">{project.data.description}</p>
 
             <ul class="tag-list" aria-label="Technologies">
@@ -146,13 +143,9 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
         const num = featuredProjects.length + index + 1;
         const cat = project.data.category ?? 'Web';
         return (
-          <article
-            class="archive-row"
-            data-category={cat}
-            transition:name={`card-${project.id}`}
-          >
+          <article class="archive-row" data-category={cat}>
             <div class="row-left">
-              <span class="row-num" transition:name={`num-${project.id}`}>
+              <span class="row-num">
                 {String(num).padStart(2, '0')}
               </span>
               <a
@@ -177,7 +170,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
               </a>
               <div class="row-main">
                 <a href={`/projects/${project.id}`} class="row-title-link">
-                  <span class="row-title" transition:name={`title-${project.id}`}>
+                  <span class="row-title">
                     {project.data.title}
                   </span>
                 </a>
@@ -234,13 +227,15 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
 
 <script>
   function setupProjects() {
-    if (!window.matchMedia('(hover: hover)').matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
     document.querySelectorAll<HTMLElement>('.showcase-plate').forEach((card) => {
+      const spotlight = card.querySelector<HTMLElement>('.plate-spotlight');
+      if (!spotlight) return;
       card.onpointermove = (e) => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        spotlight.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        spotlight.style.setProperty('--my', `${e.clientY - rect.top}px`);
       };
     });
   }
@@ -293,8 +288,6 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
   }
 
   .showcase-plate {
-    --mx: 50%;
-    --my: 50%;
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
@@ -305,7 +298,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     border: 1px solid var(--accent-card-border);
     border-radius: 2px;
     overflow: hidden;
-    transition: border-color 0.25s ease, transform 0.35s var(--ease-out-expo);
+    transition: border-color 0.25s ease, transform 0.3s var(--ease-out-expo);
   }
 
   .showcase-plate.reverse {
@@ -321,6 +314,8 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
   }
 
   .plate-spotlight {
+    --mx: 50%;
+    --my: 50%;
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -334,13 +329,15 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     z-index: 0;
   }
 
-  .showcase-plate:hover .plate-spotlight {
-    opacity: 1;
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .showcase-plate:hover .plate-spotlight {
+      opacity: 1;
+    }
 
-  .showcase-plate:hover {
-    border-color: var(--accent-border);
-    transform: translateY(-3px);
+    .showcase-plate:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-3px);
+    }
   }
 
   .plate-info,
@@ -472,11 +469,17 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s var(--ease-out-expo);
+    transition: transform 0.4s var(--ease-out-expo);
   }
 
-  .showcase-plate:hover .visual-frame img {
-    transform: scale(1.025);
+  @media (hover: hover) and (pointer: fine) {
+    .showcase-plate:hover .visual-frame img {
+      transform: scale(1.025);
+    }
+
+    .showcase-plate:hover .caption-arrow {
+      transform: translate(2px, -2px);
+    }
   }
 
   .visual-fallback {
@@ -508,10 +511,6 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     transition: transform 0.2s ease;
   }
 
-  .showcase-plate:hover .caption-arrow {
-    transform: translate(2px, -2px);
-  }
-
   .quick-links {
     display: inline-flex;
     align-items: center;
@@ -540,16 +539,20 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: 38px;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border-strong);
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    border: 1px solid var(--border-control);
     font-weight: 700;
     text-transform: uppercase;
     font-size: 0.74rem;
     letter-spacing: 0.12em;
     border-radius: 2px;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
   }
 
   .btn-arrow {
@@ -557,17 +560,19 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     transition: transform 0.2s var(--ease-out-expo), color 0.2s ease;
   }
 
-  .showcase-plate:hover .btn,
-  .btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .showcase-plate:hover .btn,
+    .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
 
-  .showcase-plate:hover .btn-arrow,
-  .btn:hover .btn-arrow {
-    color: var(--bg);
-    transform: translateX(3px);
+    .showcase-plate:hover .btn-arrow,
+    .btn:hover .btn-arrow {
+      color: var(--bg);
+      transform: translateX(3px);
+    }
   }
 
   /* Compact Archive Index */
@@ -620,14 +625,9 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     grid-template-columns: minmax(0, 1.8fr) minmax(150px, 0.75fr) auto;
     gap: 1.5rem;
     align-items: center;
-    padding: 1.25rem 0;
+    padding: 1.25rem 0.5rem;
     border-bottom: 1px solid var(--border);
-    transition: background-color 0.2s ease, padding-inline 0.25s var(--ease-out-expo);
-  }
-
-  .archive-row:hover {
-    background: var(--accent-featured);
-    padding-inline: 0.9rem;
+    transition: background-color 0.2s ease;
   }
 
   .row-left {
@@ -635,6 +635,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     align-items: center;
     gap: 1rem;
     min-width: 0;
+    transition: transform 0.25s var(--ease-out-expo);
   }
 
   .row-thumb {
@@ -656,7 +657,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s var(--ease-out-expo);
+    transition: transform 0.3s var(--ease-out-expo);
   }
 
   .row-thumb img[src*='logo'] {
@@ -665,12 +666,22 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     background: var(--logo-bg);
   }
 
-  .archive-row:hover .row-thumb {
-    border-color: var(--accent-border);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .archive-row:hover {
+      background: var(--accent-featured);
+    }
 
-  .archive-row:hover .row-thumb img {
-    transform: scale(1.05);
+    .archive-row:hover .row-left {
+      transform: translateX(0.45rem);
+    }
+
+    .archive-row:hover .row-thumb {
+      border-color: var(--accent-border);
+    }
+
+    .archive-row:hover .row-thumb img {
+      transform: scale(1.05);
+    }
   }
 
   .row-thumb-fallback {
@@ -750,19 +761,41 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-control);
     border-radius: 2px;
     color: var(--accent);
     font-weight: 700;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-out);
   }
 
-  .archive-row:hover .row-inspect,
-  .row-inspect:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-    transform: translateX(2px);
+  .row-inspect:active {
+    transform: scale(0.95);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .archive-row:hover .row-inspect,
+    .row-inspect:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      transform: translateX(2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-plate:hover,
+    .showcase-plate:hover .visual-frame img,
+    .showcase-plate:hover .caption-arrow,
+    .showcase-plate:hover .btn-arrow,
+    .btn:hover .btn-arrow,
+    .btn:active,
+    .archive-row:hover .row-left,
+    .archive-row:hover .row-thumb img,
+    .archive-row:hover .row-inspect,
+    .row-inspect:hover,
+    .row-inspect:active {
+      transform: none;
+    }
   }
 
   @media (max-width: 960px) {
@@ -800,9 +833,6 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
       grid-template-columns: 1fr;
       gap: 0.75rem;
       padding: 1.15rem 0;
-    }
-    .archive-row:hover {
-      padding-inline: 0.5rem;
     }
     .row-thumb {
       width: 78px;
