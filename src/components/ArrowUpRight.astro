@@ -1,0 +1,31 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class={`arrow-up-right ${className}`.trim()}
+  width="0.72em"
+  height="0.72em"
+  viewBox="0 0 12 12"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M2.5 9.5L9.5 2.5" />
+  <path d="M4 2.5h5.5V8" />
+</svg>
+
+<style>
+  .arrow-up-right {
+    display: inline-block;
+    vertical-align: -0.04em;
+    flex-shrink: 0;
+  }
+</style>

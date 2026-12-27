@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ArrowUpRight from '@/components/ArrowUpRight.astro';
 
 const projects = await getCollection('projects');
 
@@ -64,7 +65,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                     class="ext-link"
                     aria-label={`Open live demo for ${project.data.title}`}
                   >
-                    Live <span aria-hidden="true">↗</span>
+                    Live <ArrowUpRight />
                   </a>
                 )}
                 {project.data.cratesUrl && (
@@ -75,7 +76,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                     class="ext-link"
                     aria-label={`Open ${project.data.title} on crates.io`}
                   >
-                    Crate <span aria-hidden="true">↗</span>
+                    Crate <ArrowUpRight />
                   </a>
                 )}
                 {project.data.repoUrl && (
@@ -86,7 +87,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                     class="ext-link"
                     aria-label={`Open GitHub repository for ${project.data.title}`}
                   >
-                    GitHub <span aria-hidden="true">↗</span>
+                    GitHub <ArrowUpRight />
                   </a>
                 )}
               </div>
@@ -123,7 +124,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
             </div>
             <div class="visual-caption">
               <span>{figCaption}</span>
-              <span class="caption-arrow" aria-hidden="true">↗</span>
+              <ArrowUpRight class="caption-arrow" />
             </div>
           </a>
         </article>
@@ -195,7 +196,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                   class="ext-link"
                   aria-label={`Open live demo for ${project.data.title}`}
                 >
-                  Live <span aria-hidden="true">↗</span>
+                  Live <ArrowUpRight />
                 </a>
               )}
               {project.data.repoUrl && (
@@ -206,7 +207,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                   class="ext-link"
                   aria-label={`Open GitHub repository for ${project.data.title}`}
                 >
-                  Repo <span aria-hidden="true">↗</span>
+                  Repo <ArrowUpRight />
                 </a>
               )}
               <span class="row-inspect" aria-hidden="true">

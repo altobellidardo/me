@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ArrowUpRight from '@/components/ArrowUpRight.astro';
 import Layout from '@/layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -91,7 +92,7 @@ const jsonLd = {
               rel="noopener noreferrer"
               class="action-btn action-primary"
             >
-              Live Demo <span aria-hidden="true">↗</span>
+              Live Demo <ArrowUpRight />
             </a>
           )}
           {entry.data.cratesUrl && (
@@ -101,7 +102,7 @@ const jsonLd = {
               rel="noopener noreferrer"
               class="action-btn"
             >
-              Crates.io <span aria-hidden="true">↗</span>
+              Crates.io <ArrowUpRight />
             </a>
           )}
           {entry.data.repoUrl && (
@@ -111,7 +112,7 @@ const jsonLd = {
               rel="noopener noreferrer"
               class="action-btn"
             >
-              GitHub Repo <span aria-hidden="true">↗</span>
+              GitHub Repo <ArrowUpRight />
             </a>
           )}
         </div>
@@ -167,6 +168,23 @@ const jsonLd = {
         <span class="next-arrow" aria-hidden="true">→</span>
       </a>
     </footer>
+
+    <dialog id="image-lightbox" class="lightbox" aria-label="Image viewer">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-pressed="false">
+            Zoom 2x
+          </button>
+          <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close image viewer">
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </dialog>
   </main>
 </Layout>
 
@@ -528,6 +546,109 @@ const jsonLd = {
       padding: 1.25rem;
     }
   }
+
+  .project-cover:not(.is-logo) img,
+  .project-content :global(img) {
+    cursor: zoom-in;
+  }
+
+  .lightbox {
+    padding: 0;
+    border: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    background: rgba(5, 5, 5, 0.94);
+    color: var(--text);
+  }
+
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+  }
+
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .lightbox-caption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lightbox-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .lightbox-btn {
+    font-family: var(--font-index);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border-control);
+    border-radius: 2px;
+    padding: 0.45rem 0.75rem;
+    min-height: 36px;
+    cursor: pointer;
+  }
+
+  .lightbox-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .lightbox-stage {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lightbox-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 5rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: var(--canvas-deep);
+    cursor: zoom-in;
+  }
+
+  .lightbox-stage.is-zoomed {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .lightbox-stage.is-zoomed img {
+    max-width: none;
+    max-height: none;
+    width: 185%;
+    cursor: zoom-out;
+  }
 </style>
 
 <script>
@@ -554,5 +675,50 @@ const jsonLd = {
         link.rel = 'noopener noreferrer';
       }
     });
+
+    const dialog = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lbCaption = document.getElementById('lightbox-caption');
+    const lbStage = document.getElementById('lightbox-stage');
+    const lbZoom = document.getElementById('lightbox-zoom') as HTMLButtonElement | null;
+    const lbClose = document.getElementById('lightbox-close') as HTMLButtonElement | null;
+
+    if (!dialog || !lbImg || !lbStage || !lbZoom || !lbClose) return;
+
+    const setZoom = (zoomed: boolean) => {
+      lbStage.classList.toggle('is-zoomed', zoomed);
+      lbZoom.setAttribute('aria-pressed', String(zoomed));
+      lbZoom.textContent = zoomed ? 'Fit' : 'Zoom 2x';
+    };
+
+    const openImage = (img: HTMLImageElement) => {
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      if (lbCaption) lbCaption.textContent = img.alt || 'Image';
+      setZoom(false);
+      dialog.showModal();
+    };
+
+    document
+      .querySelectorAll<HTMLImageElement>('.project-cover:not(.is-logo) img, .project-content img')
+      .forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', img.alt ? `Enlarge: ${img.alt}` : 'Enlarge image');
+        img.onclick = () => openImage(img);
+        img.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openImage(img);
+          }
+        };
+      });
+
+    lbZoom.onclick = () => setZoom(!lbStage.classList.contains('is-zoomed'));
+    lbImg.onclick = () => setZoom(!lbStage.classList.contains('is-zoomed'));
+    lbClose.onclick = () => dialog.close();
+    dialog.onclick = (e) => {
+      if (e.target === lbStage || e.target === dialog) dialog.close();
+    };
   });
 </script>
