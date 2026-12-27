@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600">
+  <defs>
+    <pattern id="grid-sm" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-lg" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="url(#grid-sm)"/>
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="rgba(255,255,255,0.065)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff4d00"/>
+    </marker>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="rgba(245,245,245,0.55)"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="600" fill="#0a0a0c"/>
+  <rect width="1160" height="600" fill="url(#grid-lg)"/>
+
+  <!-- Header -->
+  <text x="42" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#f5f5f5" letter-spacing="-0.02em">FSM-studio — Client-Side Architecture</text>
+  <text x="42" y="63" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5" fill="rgba(245,245,245,0.56)">moore finite state machine editor · minimization · cloudflare pages</text>
+  <line x1="42" y1="80" x2="1118" y2="80" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+  
+  <g>
+    <rect x="42" y="122" width="780" height="356" rx="8" fill="rgba(255,77,0,0.045)" stroke="rgba(255,77,0,0.34)" stroke-width="1.2"/>
+    <rect x="54" y="111" width="258" height="22" rx="4" fill="#0d0d0f" stroke="rgba(255,77,0,0.34)" stroke-width="1"/>
+    <rect x="59" y="114.5" width="15" height="15" rx="3" fill="#ffffff"/><image x="60.5" y="116" width="12" height="12" href="data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1nbG9iZSIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSIjMTgxODFiIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIiAvPgogIDxwYXRoIGQ9Ik0xMiAyYTE0LjUgMTQuNSAwIDAgMCAwIDIwIDE0LjUgMTQuNSAwIDAgMCAwLTIwIiAvPgogIDxwYXRoIGQ9Ik0yIDEyaDIwIiAvPgo8L3N2Zz4K"/>
+    <text x="79" y="126" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#ff854d" letter-spacing="0.02em">Browser Runtime (Zero Backend)</text>
+  </g>
+  <g>
+    <rect x="878" y="122" width="240" height="356" rx="8" fill="rgba(56,189,248,0.045)" stroke="rgba(56,189,248,0.32)" stroke-width="1.2"/>
+    <rect x="890" y="111" width="109.19999999999999" height="22" rx="4" fill="#0d0d0f" stroke="rgba(56,189,248,0.32)" stroke-width="1"/>
+    
+    <text x="899" y="126" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#7dd3fc" letter-spacing="0.02em">Hosting &amp; QA</text>
+  </g>
+  
+  <g>
+    <path d="M 212 290 L 308 290 L 308 223 L 404 223" fill="none" stroke="#ff4d00" stroke-width="2"  stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+    <rect x="285.75" y="195" width="44.5" height="17" rx="3" fill="#0a0a0c" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+    <text x="308" y="207" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#ff8c59">graph</text>
+  </g>
+  <g>
+    <path d="M 432 287 L 432 328" fill="none" stroke="#ff4d00" stroke-width="2"  stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+    <rect x="446.5" y="297" width="51" height="17" rx="3" fill="#0a0a0c" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+    <text x="472" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#ff8c59">reduce</text>
+  </g>
+  <g>
+    <path d="M 460 223 L 652 223" fill="none" stroke="#ff4d00" stroke-width="2"  stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+    <rect x="540.25" y="201" width="31.5" height="17" rx="3" fill="#0a0a0c" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+    <text x="556" y="213" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#ff8c59">run</text>
+  </g>
+  <g>
+    <path d="M 460 361 L 652 361" fill="none" stroke="rgba(245,245,245,0.42)" stroke-width="1.4"  stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-neutral)"/>
+    <rect x="520.75" y="339" width="70.5" height="17" rx="3" fill="#0a0a0c" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+    <text x="556" y="351" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#b8b8be">serialize</text>
+  </g>
+  <g>
+    <path d="M 998 328 L 998 287" fill="none" stroke="rgba(245,245,245,0.42)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-neutral)"/>
+    <rect x="1009.25" y="297" width="57.5" height="17" rx="3" fill="#0a0a0c" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+    <text x="1038" y="309" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#b8b8be">ci gate</text>
+  </g>
+  <g>
+    <path d="M 822 223 L 970 223" fill="none" stroke="rgba(245,245,245,0.42)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-neutral)"/>
+    <rect x="824.5" y="195" width="51" height="17" rx="3" fill="#0a0a0c" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+    <text x="850" y="207" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="#b8b8be">deploy</text>
+  </g>
+  
+  <g>
+    <rect x="157" y="263" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="168" y="274" width="32" height="32" href="data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1sYXllcnMiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzE4MTgxYiIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTIuODMgMi4xOGEyIDIgMCAwIDAtMS42NiAwTDIuNiA2LjA4YTEgMSAwIDAgMCAwIDEuODNsOC41OCAzLjkxYTIgMiAwIDAgMCAxLjY2IDBsOC41OC0zLjlhMSAxIDAgMCAwIDAtMS44M3oiIC8+CiAgPHBhdGggZD0iTTIgMTJhMSAxIDAgMCAwIC41OC45MWw4LjYgMy45MWEyIDIgMCAwIDAgMS42NSAwbDguNTgtMy45QTEgMSAwIDAgMCAyMiAxMiIgLz4KICA8cGF0aCBkPSJNMiAxN2ExIDEgMCAwIDAgLjU4LjkxbDguNiAzLjkxYTIgMiAwIDAgMCAxLjY1IDBsOC41OC0zLjlBMSAxIDAgMCAwIDIyIDE3IiAvPgo8L3N2Zz4K" preserveAspectRatio="xMidYMid meet"/>
+    <text x="184" y="335" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">Canvas Editor</text>
+    <text x="184" y="350" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">states + minimap</text>
+  </g>
+  <g>
+    <rect x="405" y="196" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="416" y="207" width="32" height="32" href="data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1zaGllbGQtY2hlY2siCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzE4MTgxYiIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMjAgMTNjMCA1LTMuNSA3LjUtNy42NiA4Ljk1YTEgMSAwIDAgMS0uNjctLjAxQzcuNSAyMC41IDQgMTggNCAxM1Y2YTEgMSAwIDAgMSAxLTFjMiAwIDQuNS0xLjIgNi4yNC0yLjcyYTEuMTcgMS4xNyAwIDAgMSAxLjUyIDBDMTQuNTEgMy44MSAxNyA1IDE5IDVhMSAxIDAgMCAxIDEgMXoiIC8+CiAgPHBhdGggZD0ibTkgMTIgMiAyIDQtNCIgLz4KPC9zdmc+Cg==" preserveAspectRatio="xMidYMid meet"/>
+    <text x="432" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">Σ Validator</text>
+    <text x="432" y="283" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">determinism check</text>
+  </g>
+  <g>
+    <rect x="405" y="334" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="416" y="345" width="32" height="32" href="data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jcHUiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzE4MTgxYiIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTIgMjB2MiIgLz4KICA8cGF0aCBkPSJNMTIgMnYyIiAvPgogIDxwYXRoIGQ9Ik0xNyAyMHYyIiAvPgogIDxwYXRoIGQ9Ik0xNyAydjIiIC8+CiAgPHBhdGggZD0iTTIgMTJoMiIgLz4KICA8cGF0aCBkPSJNMiAxN2gyIiAvPgogIDxwYXRoIGQ9Ik0yIDdoMiIgLz4KICA8cGF0aCBkPSJNMjAgMTJoMiIgLz4KICA8cGF0aCBkPSJNMjAgMTdoMiIgLz4KICA8cGF0aCBkPSJNMjAgN2gyIiAvPgogIDxwYXRoIGQ9Ik03IDIwdjIiIC8+CiAgPHBhdGggZD0iTTcgMnYyIiAvPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjIiIC8+CiAgPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjEiIC8+Cjwvc3ZnPgo=" preserveAspectRatio="xMidYMid meet"/>
+    <text x="432" y="406" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">Minimizer</text>
+    <text x="432" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">moore reduction</text>
+  </g>
+  <g>
+    <rect x="653" y="196" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="664" y="207" width="32" height="32" href="data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1hY3Rpdml0eSIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSIjMTgxODFiIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxwYXRoIGQ9Ik0yMiAxMmgtMi40OGEyIDIgMCAwIDAtMS45MyAxLjQ2bC0yLjM1IDguMzZhLjI1LjI1IDAgMCAxLS40OCAwTDkuMjQgMi4xOGEuMjUuMjUgMCAwIDAtLjQ4IDBsLTIuMzUgOC4zNkEyIDIgMCAwIDEgNC40OSAxMkgyIiAvPgo8L3N2Zz4K" preserveAspectRatio="xMidYMid meet"/>
+    <text x="680" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">Simulator</text>
+    <text x="680" y="283" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">step-by-step run</text>
+  </g>
+  <g>
+    <rect x="653" y="334" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="664" y="345" width="32" height="32" href="data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYxLjk2LjAgLSBJU0MgLS0+CjxzdmcKICBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jb2RlLTIiCiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzE4MTgxYiIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTggMTYgNC00LTQtNCIgLz4KICA8cGF0aCBkPSJtNiA4LTQgNCA0IDQiIC8+CiAgPHBhdGggZD0ibTE0LjUgNC01IDE2IiAvPgo8L3N2Zz4K" preserveAspectRatio="xMidYMid meet"/>
+    <text x="680" y="406" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">.moore.json</text>
+    <text x="680" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">import / export</text>
+  </g>
+  <g>
+    <rect x="971" y="196" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="982" y="207" width="32" height="32" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRkZGIiBkPSJtMTE1LjY3OSA2OS4yODgtMTUuNTkxLTguOTQtMi42ODktMS4xNjMtNjMuNzgxLjQzNnYzMi4zODFoODIuMDYxeiIvPjxwYXRoIGZpbGw9IiNGMzgwMjAiIGQ9Ik04Ny4yOTUgODkuMDIyYy43NjMtMi42MTcuNDcyLTUuMDE1LS44LTYuNzk2LTEuMTYzLTEuNjM1LTMuMTI1LTIuNTgtNS40ODgtMi42ODlsLTQ0LjczNy0uNTgxYy0uMjkxIDAtLjU0NS0uMTQ1LS42OTEtLjM2M3MtLjE4Mi0uNTA5LS4xMDktLjhjLjE0NS0uNDM2LjU4MS0uNzYzIDEuMDU0LS44bDQ1LjEzNy0uNTgxYzUuMzQyLS4yNTQgMTEuMTU3LTQuNTc5IDEzLjE5Mi05Ljg4NWwyLjU4LTYuNzIzYy4xMDktLjI5MS4xNDUtLjU4MS4wNzMtLjg3Mi0yLjkwNi0xMy4xNTgtMTQuNjQ0LTIyLjk3LTI4LjY3Mi0yMi45Ny0xMi45MzggMC0yMy45MTMgOC4zNTktMjcuODM4IDE5Ljk1MmExMy4zNSAxMy4zNSAwIDAgMC05LjI2Ny0yLjU4Yy02LjIxNS42MTgtMTEuMTkzIDUuNTk3LTExLjgxMSAxMS44MTEtLjE0NSAxLjU5OS0uMDM2IDMuMTYyLjMyNyA0LjYxNUMxMC4xMDQgNzAuMDUxIDIgNzguMzM3IDIgODguNTQ5YzAgLjkwOS4wNzMgMS44MTcuMTgyIDIuNzI2YS44OTUuODk1IDAgMCAwIC44NzIuNzYzaDgyLjU3Yy40NzIgMCAuOTA5LS4zMjcgMS4wNTQtLjhsLjYxNy0yLjIxNnoiLz48cGF0aCBmaWxsPSIjRkFBRTQwIiBkPSJNMTAxLjU0MiA2MC4yNzVjLS40IDAtLjgzNiAwLTEuMjM2LjAzNi0uMjkxIDAtLjU0NS4yMTgtLjY1NC41MDlsLTEuNzQ0IDYuMDY5Yy0uNzYzIDIuNjE3LS40NzIgNS4wMTUuOCA2Ljc5NiAxLjE2MyAxLjYzNSAzLjEyNSAyLjU4IDUuNDg4IDIuNjg5bDkuNTIyLjU4MWMuMjkxIDAgLjU0NS4xNDUuNjkxLjM2My4xNDUuMjE4LjE4Mi41NDUuMTA5LjgtLjE0NS40MzYtLjU4MS43NjMtMS4wNTQuOGwtOS45MjQuNTgyYy01LjM3OS4yNTQtMTEuMTU3IDQuNTc5LTEzLjE5MiA5Ljg4NWwtLjcyNyAxLjg1M2MtLjE0NS4zNjMuMTA5LjcyNy41MDkuNzI3aDM0LjA4OWMuNCAwIC43NjMtLjI1NC44NzItLjY1NC41ODEtMi4xMDguOTA5LTQuMzI1LjkwOS02LjYxNCAwLTEzLjQ0Ny0xMC45NzUtMjQuNDIyLTI0LjQ1OC0yNC40MjIiLz48L3N2Zz4=" preserveAspectRatio="xMidYMid meet"/>
+    <text x="998" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">Cloudflare Pages</text>
+    <text x="998" y="283" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">static edge deploy</text>
+  </g>
+  <g>
+    <rect x="971" y="334" width="54" height="54" rx="11" fill="#ffffff" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <image x="982" y="345" width="32" height="32" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBkPSJNMTEzLjc0NCA0MS45OTlhMTguNTU4IDE4LjU1OCAwIDAgMC0uOC0uNzcyYy0uMjcyLS4yNDYtLjUyOC0uNTI0LS44LS43NzFzLS41MjgtLjUyNS0uOC0uNzcxYy0uMjcyLS4yNDctLjUyOC0uNTI1LS44LS43NzJzLS41MjgtLjUyNC0uOC0uNzcxLS41MjgtLjUyNS0uOC0uNzcyLS41MjgtLjUyNC0uOC0uNzcxYzcuOTM2IDcuNTIgMTIuNDgzIDE3Ljc1MiAxMi42NTYgMjguNDgxIDAgMjUuNTY1LTI2LjkxMiA0Ni4zNjMtNjAgNDYuMzYzLTE4LjUyOCAwLTM1LjEwNC02LjUyNi00Ni4xMjgtMTYuNzU2bC44Ljc3Mi44Ljc3MS44Ljc3Mi44Ljc3MS44Ljc3Mi44Ljc3MS44Ljc3MWMxMS4wMDggMTAuNjYyIDI3Ljk1MiAxNy41MjcgNDYuOTI4IDE3LjUyNyAzMy4wODggMCA2MC0yMC43OTcgNjAtNDYuMjg1IDAtMTAuODkzLTQuODY0LTIxLjIxNS0xMy40NTYtMjkuMzN6Ii8+PHBhdGggZmlsbD0iI2ZiZjBkZiIgZD0iTTExNi44IDY1LjA4YzAgMjMuNDY3LTI1LjA3MiA0Mi40OS01NiA0Mi40OXMtNTYtMTkuMDIzLTU2LTQyLjQ5YzAtMTQuNTUgOS42LTI3LjQwMSAyNC4zNTItMzUuMDIzQzQzLjkwNCAyMi40MzUgNTMuMDg4IDE0LjYyOCA2MC44IDE0LjYyOFM3NS4xMDQgMjEgOTIuNDQ4IDMwLjA1OEMxMDcuMiAzNy42NzcgMTE2LjggNTAuNTMgMTE2LjggNjUuMDhaIi8+PHBhdGggZmlsbD0iI2Y2ZGVjZSIgZD0iTTExNi44IDY1LjA4YTMyLjMxNCAzMi4zMTQgMCAwIDAtMS4yOC04LjkxOGMtNC4zNjggNTEuMzc3LTY5LjM2IDUzLjg0Ni05NC45MTIgMzguNDggMTEuNDg2IDguNTg0IDI1LjY2IDEzLjE0NCA0MC4xOTIgMTIuOTI4IDMwLjg4IDAgNTYtMTkuMDU0IDU2LTQyLjQ5eiIvPjxwYXRoIGZpbGw9IiNmZmZlZmMiIGQ9Ik0zOS4yNDggMjcuMjM0YzcuMTUyLTQuMTM1IDE2LjY1Ni0xMS44OTYgMjYtMTEuOTExYTE1LjM3MiAxNS4zNzIgMCAwIDAtNC40NDgtLjY5NWMtMy44NzIgMC04IDEuOTMtMTMuMiA0LjgzLTEuODA4IDEuMDE4LTMuNjggMi4xNDQtNS42NjQgMy4zMTctMy43MjggMi4yMjItOCA0LjczNi0xMi44IDcuMjUxQzEzLjkwNCAzNy45NzIgNC44IDUxLjA3MSA0LjggNjUuMDh2MS44MzZjOS42OTYtMzMuMDMzIDI3LjMxMi0zNS41NDcgMzQuNDQ4LTM5LjY4MnoiLz48cGF0aCBmaWxsPSIjY2NiZWE3IiBkPSJNNTYuMTkyIDE4LjUzMkEyNC41NTMgMjQuNTUzIDAgMCAxIDUzLjg2NyAyOS4xYTI1LjQwNyAyNS40MDcgMCAwIDEtNi42ODMgOC42NzFjLS40NDguMzg2LS4wOTYgMS4xMjcuNDguOTEgNS4zOTItMi4wMiAxMi42NzItOC4wNjggOS42LTIwLjI3Mi0uMTI4LS42OTUtMS4wNzItLjUxLTEuMDcyLjEyM3ptMy42MzIgMGEyNC40NzQgMjQuNDc0IDAgMCAxIDMuNjQ2IDEwLjEyYy40NDUgMy41ODcuMDggNy4yMjQtMS4wNyAxMC42NjItLjE5Mi41NC40OTYgMS4wMDMuODguNTU2IDMuNTA0LTQuMzIgNi41Ni0xMi44OTktMi41OTItMjIuMTU2LS40NjQtLjQtMS4xODQuMjE2LS44NjQuNzU2em00LjQxNi0uMjYyYTI1LjcwMiAyNS43MDIgMCAwIDEgNy41MjEgNy45MjVBMjQuNzEgMjQuNzEgMCAwIDEgNzUuMiAzNi40MTRjLS4wMTYuMTMuMDIuMjYuMTAxLjM2NWEuNTQzLjU0MyAwIDAgMCAuNzE4LjExNy41MDkuNTA5IDAgMCAwIC4yMjEtLjMxM2MxLjQ3Mi01LjM4NC42NC0xNC41NjQtMTEuNDcyLTE5LjMzMi0uNjQtLjI0Ni0xLjA1Ni41ODctLjUyOC45NTd6TTM0LjcwNCAzNC4zMTVhMjcuNDE4IDI3LjQxOCAwIDAgMCA5LjkxLTUuMjIyIDI2LjI2MiAyNi4yNjIgMCAwIDAgNi44NDItOC42NjNjLjI4OC0uNTU2IDEuMi0uMzQgMS4wNTYuMjc3LTIuNzY4IDEyLjM0My0xMi4wMzIgMTQuOTItMTcuNzkyIDE0LjU4LS42MDguMDE2LS41OTItLjgwMi0uMDE2LS45NzJ6Ii8+PHBhdGggZD0iTTYwLjggMTExLjQ0M2MtMzMuMDg4IDAtNjAtMjAuNzk4LTYwLTQ2LjM2MyAwLTE1LjQyOSA5Ljg4OC0yOS44MjMgMjYuNDQ4LTM4LjQ0OCA0LjgtMi40NjkgOC45MTItNC45NTMgMTIuNTc2LTcuMTI4IDIuMDE2LTEuMjAzIDMuOTItMi4zMyA1Ljc2LTMuMzc5QzUxLjIgMTIuOTE2IDU2IDEwLjc3MSA2MC44IDEwLjc3MWM0LjggMCA4Ljk5MiAxLjg1MiAxNC4yNCA0Ljg0NSAxLjYuODggMy4yIDEuODM2IDQuOTEyIDIuODg1IDMuOTg0IDIuMzc2IDguNDggNS4wNiAxNC40IDguMTMxIDE2LjU2IDguNjI1IDI2LjQ0OCAyMy4wMDQgMjYuNDQ4IDM4LjQ0OCAwIDI1LjU2NS0yNi45MTIgNDYuMzYzLTYwIDQ2LjM2M3ptMC05Ni44MTRjLTMuODcyIDAtOCAxLjkyOC0xMy4yIDQuODI5LTEuODA4IDEuMDE4LTMuNjggMi4xNDQtNS42NjQgMy4zMTctMy43MjggMi4yMjItOCA0LjczNi0xMi44IDcuMjUxQzEzLjkwNCAzNy45NzIgNC44IDUxLjA3MSA0LjggNjUuMDhjMCAyMy40MzYgMjUuMTIgNDIuNTA2IDU2IDQyLjUwNnM1Ni0xOS4wNyA1Ni00Mi41MDZjMC0xNC4wMS05LjEwNC0yNy4xMDgtMjQuMzUyLTM1LjAyMy02LjA0OC0zLjA4Ni0xMC43NjgtNS45ODYtMTQuNTkyLTguMjctMS43NDQtMS4wMzMtMy4zNDQtMS45OS00LjgtMi44MzgtNC44NDgtMi43NzgtOC4zODQtNC4zMi0xMi4yNTYtNC4zMnoiLz48cGF0aCBmaWxsPSIjYjcxNDIyIiBkPSJNNzIuMDggNzYuMzQzYy0uNzE5IDIuODM5LTIuMzU1IDUuMzgzLTQuNjcyIDcuMjY3YTExLjA3IDExLjA3IDAgMCAxLTYuNCAyLjkgMTEuMTMgMTEuMTMgMCAwIDEtNi42MDgtMi45Yy0yLjI5My0xLjg5Mi0zLjkwNi00LjQzNi00LjYwOC03LjI2N2ExLjA3MyAxLjA3MyAwIDAgMSAuMDUtLjUgMS4xMSAxLjExIDAgMCAxIC4yNzItLjQyOCAxLjE5IDEuMTkgMCAwIDEgLjk1OC0uMzIyaDE5Ljc0NGExLjE4NSAxLjE4NSAwIDAgMSAuOTQ3LjMzIDEuMDczIDEuMDczIDAgMCAxIC4zMTcuOTJ6Ii8+PHBhdGggZmlsbD0iI2ZmNjE2NCIgZD0iTTU0LjQgODMuNzMzYTExLjI0IDExLjI0IDAgMCAwIDYuNTkyIDIuOTMyIDExLjIzOSAxMS4yMzkgMCAwIDAgNi41NzYtMi45MzIgMTYuNjUyIDE2LjY1MiAwIDAgMCAxLjYtMS42NSAxMC45MDQgMTAuOTA0IDAgMCAwLTMuNTM4LTIuNTY0IDExLjI2IDExLjI2IDAgMCAwLTQuMzAyLTEgMTAuMTIxIDEwLjEyMSAwIDAgMC00LjU0OSAxLjE5MiA5LjcxIDkuNzEgMCAwIDAtMy40NTEgMy4wOTdjLjM2OC4zMjMuNjg4LjYzMiAxLjA3Mi45MjV6Ii8+PHBhdGggZD0iTTU0LjY1NiA4Mi41MTRhOC41MTggOC41MTggMCAwIDEgMi45Ny0yLjM0NyA4LjgzNiA4LjgzNiAwIDAgMSAzLjczNC0uODYyIDkuNzggOS43OCAwIDAgMSA2LjQgMi42MDhjLjM2OC0uMzg2LjcyLS43ODcgMS4wNTYtMS4xODgtMi4wMzUtMS44Ny00LjcyNi0yLjkzMy03LjUzNi0yLjk3OGExMC40ODcgMTAuNDg3IDAgMCAwLTQuMzM1Ljk3NSAxMC4xMjUgMTAuMTI1IDAgMCAwLTMuNDg5IDIuNjY2Yy4zNzguMzk2Ljc3OS43NzIgMS4yIDEuMTI2eiIvPjxwYXRoIGQ9Ik02MC45NDQgODcuNDM2YTEyLjA3OCAxMi4wNzggMCAwIDEtNy4xMi0zLjA4NmMtMi40NzctMi4wMi00LjIyLTQuNzUtNC45NzYtNy43OTEtLjA1NC0uMjctLjA0NS0uNTUuMDI3LS44MTdhMS44MyAxLjgzIDAgMCAxIC4zODktLjcyNiAyLjI1IDIuMjUgMCAwIDEgLjgxLS41OTUgMi4zMiAyLjMyIDAgMCAxIC45OTgtLjE5MmgxOS43NDRjLjM0My0uMDA3LjY4My4wNi45OTYuMTk2YTIuMyAyLjMgMCAwIDEgLjgxMi41OTFjLjE4Mi4yMTIuMzEzLjQ2LjM4Mi43MjguMDcuMjY3LjA3Ni41NDUuMDE4LjgxNS0uNzU2IDMuMDQyLTIuNSA1Ljc3MS00Ljk3NiA3Ljc5MWExMi4wNzggMTIuMDc4IDAgMCAxLTcuMTA0IDMuMDg2em0tOS44NzItMTEuNDE3Yy0uMjU2IDAtLjMyLjEwOC0uMzM2LjEzOS42NzYgMi42MzggMi4yMDYgNC45OTkgNC4zNjggNi43NDJhMTAuMTIyIDEwLjEyMiAwIDAgMCA1Ljg0IDIuNyAxMC4yMDcgMTAuMjA3IDAgMCAwIDUuODQtMi42N2MyLjE1NS0xLjc0NSAzLjY3OS00LjEwNiA0LjM1Mi02Ljc0MWEuMzMzLjMzMyAwIDAgMC0uMTQtLjExMy4zNDguMzQ4IDAgMCAwLS4xOC0uMDI2eiIvPjxwYXRoIGZpbGw9IiNmZWJiZDAiIGQ9Ik04NS4xNTIgNzcuM2M1LjE3IDAgOS4zNi0yLjM3NyA5LjM2LTUuMzA4cy00LjE5LTUuMzA3LTkuMzYtNS4zMDdjLTUuMTcgMC05LjM2IDIuMzc2LTkuMzYgNS4zMDcgMCAyLjkzMSA0LjE5IDUuMzA3IDkuMzYgNS4zMDd6bS00OC40MzIgMGM1LjE3IDAgOS4zNi0yLjM3NyA5LjM2LTUuMzA4cy00LjE5LTUuMzA3LTkuMzYtNS4zMDdjLTUuMTcgMC05LjM2IDIuMzc2LTkuMzYgNS4zMDcgMCAyLjkzMSA0LjE5IDUuMzA3IDkuMzYgNS4zMDd6Ii8+PHBhdGggZD0iTTQxLjEyIDY5Ljg2M2E5LjA1MiA5LjA1MiAwIDAgMCA0LjkwMi0xLjQyNSA4LjU3OCA4LjU3OCAwIDAgMCAzLjI1NC0zLjgxMiA4LjIyIDguMjIgMCAwIDAgLjUwOC00LjkxMyA4LjQxIDguNDEgMCAwIDAtMi40MDgtNC4zNTcgOC45MiA4LjkyIDAgMCAwLTQuNTE0LTIuMzMgOS4xMiA5LjEyIDAgMCAwLTUuMDk2LjQ4IDguNzU1IDguNzU1IDAgMCAwLTMuOTYgMy4xMzEgOC4yODcgOC4yODcgMCAwIDAtMS40ODYgNC43MjVjMCAyLjI1Mi45MjcgNC40MTIgMi41NzcgNi4wMDUgMS42NSAxLjU5NCAzLjg4OCAyLjQ5MiA2LjIyMyAyLjQ5NnptMzkuNjMyIDBhOS4wNTQgOS4wNTQgMCAwIDAgNC45MTUtMS40MDMgOC41ODIgOC41ODIgMCAwIDAgMy4yNzUtMy44MDIgOC4yMiA4LjIyIDAgMCAwIC41MjgtNC45MTcgOC40MDggOC40MDggMCAwIDAtMi4zOTgtNC4zNjggOC45MiA4LjkyIDAgMCAwLTQuNTEyLTIuMzQ0IDkuMTIgOS4xMiAwIDAgMC01LjEwMy40NzMgOC43NTYgOC43NTYgMCAwIDAtMy45NjcgMy4xMyA4LjI4NyA4LjI4NyAwIDAgMC0xLjQ5IDQuNzNjLS4wMDQgMi4yNDUuOTE0IDQuNCAyLjU1NSA1Ljk5NCAxLjY0IDEuNTkzIDMuODY5IDIuNDk1IDYuMTk3IDIuNTA3eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0zOC40IDYxLjkwMmEzLjQgMy40IDAgMCAwIDEuODQ0LS41MzFjLjU0Ny0uMzUuOTc0LS44NDcgMS4yMjctMS40M2EzLjA4OCAzLjA4OCAwIDAgMCAuMTk1LTEuODQ3IDMuMTYgMy4xNiAwIDAgMC0uOTAyLTEuNjM5IDMuMzUxIDMuMzUxIDAgMCAwLTEuNjk2LS44NzggMy40MjYgMy40MjYgMCAwIDAtMS45MTYuMTc5IDMuMjkgMy4yOSAwIDAgMC0xLjQ4OSAxLjE3NiAzLjExMyAzLjExMyAwIDAgMC0uNTU5IDEuNzc2YzAgLjg0NC4zNDcgMS42NTQuOTY0IDIuMjUzYTMuMzc0IDMuMzc0IDAgMCAwIDIuMzMyLjk0em0zOS42MzIgMGEzLjQgMy40IDAgMCAwIDEuODQ0LS41MzFjLjU0Ny0uMzUuOTc0LS44NDcgMS4yMjctMS40M2EzLjA4OCAzLjA4OCAwIDAgMCAuMTk1LTEuODQ3IDMuMTYgMy4xNiAwIDAgMC0uOTAyLTEuNjM5IDMuMzUxIDMuMzUxIDAgMCAwLTEuNjk2LS44NzggMy40MjYgMy40MjYgMCAwIDAtMS45MTYuMTc5IDMuMjkgMy4yOSAwIDAgMC0xLjQ4OSAxLjE3NiAzLjExMyAzLjExMyAwIDAgMC0uNTU5IDEuNzc2YzAgLjg0LjM0MiAxLjY0NC45NTMgMi4yNDIuNjEuNTk4IDEuNDQuOTQgMi4zMTEuOTUyeiIvPjwvc3ZnPgo=" preserveAspectRatio="xMidYMid meet"/>
+    <text x="998" y="406" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#f5f5f5">Bun Test + E2E</text>
+    <text x="998" y="421" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">unit + browser qa</text>
+  </g>
+
+  <!-- Legend & credits -->
+  <line x1="42" y1="554" x2="1118" y2="554" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <g font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" fill="rgba(245,245,245,0.58)">
+    <line x1="42" y1="575" x2="72" y2="575" stroke="#ff4d00" stroke-width="2"/>
+    <text x="80" y="578.5">primary flow</text>
+    <line x1="186" y1="575" x2="216" y2="575" stroke="rgba(245,245,245,0.45)" stroke-width="1.4"/>
+    <text x="224" y="578.5">internal</text>
+    <line x1="306" y1="575" x2="336" y2="575" stroke="rgba(245,245,245,0.45)" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="344" y="578.5">ci / deploy</text>
+    <text x="1118" y="578.5" text-anchor="end">icons: devicon / lucide</text>
+  </g>
+</svg>

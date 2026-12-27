@@ -8,6 +8,9 @@ export async function getStaticPaths() {
     if (a.data.featured !== b.data.featured) {
       return a.data.featured ? -1 : 1;
     }
+    const oa = a.data.order ?? 999;
+    const ob = b.data.order ?? 999;
+    if (oa !== ob) return oa - ob;
     return b.data.pubDate.getTime() - a.data.pubDate.getTime();
   });
 
@@ -28,7 +31,7 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
 <Layout title={`${entry.data.title} | Dardo Altobelli`} description={entry.data.description}>
   <main id="main-content" class="project-page">
     <header class="project-header" transition:name={`card-${entry.id}`}>
-      <a href="/#projects" class="back-link" aria-label="Back to projects">
+      <a href="/#projects" class="back-link" data-back-projects aria-label="Back to projects">
         <span class="arrow" aria-hidden="true">←</span>
         <span>Back to Projects</span>
       </a>
@@ -102,6 +105,17 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
         </div>
       </div>
     </header>
+
+    {entry.data.previewImage && (
+      <figure class={`project-cover ${entry.data.previewImage.includes('logo') ? 'is-logo' : ''}`}>
+        <img
+          src={entry.data.previewImage}
+          alt={entry.data.previewAlt ?? entry.data.title}
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    )}
 
     <article class="project-content">
       <Content />
@@ -277,6 +291,40 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
     border-radius: 2px;
   }
 
+  /* Project Cover Preview */
+  .project-cover {
+    margin: 0 0 2.75rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--canvas-deep);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-cover img {
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-cover.is-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    background: var(--logo-bg);
+    aspect-ratio: auto;
+  }
+
+  .project-cover.is-logo img {
+    width: auto;
+    max-width: 240px;
+    max-height: 240px;
+    object-fit: contain;
+  }
+
   /* Markdown body styles */
   .project-content {
     max-width: 72ch;
@@ -432,6 +480,16 @@ const hasActions = Boolean(entry.data.demoUrl || entry.data.cratesUrl || entry.d
 
 <script>
   document.addEventListener('astro:page-load', () => {
+    const backLink = document.querySelector<HTMLAnchorElement>('[data-back-projects]');
+    if (backLink) {
+      backLink.onclick = (e) => {
+        if (window.history.length > 1) {
+          e.preventDefault();
+          window.history.back();
+        }
+      };
+    }
+
     const projectContent = document.querySelector('.project-content');
     if (!projectContent) return;
 

@@ -16,6 +16,11 @@ const projects = defineCollection({
       demoUrl: z.string().url().optional(),
       cratesUrl: z.string().url().optional(),
       tags: z.array(z.string()),
+      category: z
+        .enum(['Systems & Infra', 'Rust', 'AI', 'Web', '3D & Tooling', 'Hardware'])
+        .optional(),
+      metaNote: z.string().optional(),
+      order: z.number().optional(),
       featured: z.boolean().default(false),
     }),
 });

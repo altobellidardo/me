@@ -4,6 +4,9 @@ import { getCollection } from 'astro:content';
 const projects = await getCollection('projects');
 const sortedProjects = projects.sort((a, b) => {
   if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  const oa = a.data.order ?? 999;
+  const ob = b.data.order ?? 999;
+  if (oa !== ob) return oa - ob;
   return b.data.pubDate.getTime() - a.data.pubDate.getTime();
 });
 
@@ -29,8 +32,8 @@ const items = [
       keywords: `demo live ${project.data.title}`.toLowerCase(),
     })),
   { group: 'Navigate', label: 'About', hint: '01 / Background & credentials', href: '/#about', external: false, action: '', keywords: 'about bio education utn inet ccna' },
-  { group: 'Navigate', label: 'Expertise', hint: '02 / Technical domains', href: '/#expertise', external: false, action: '', keywords: 'expertise stack skills rust typescript claude antigravity' },
-  { group: 'Navigate', label: 'Projects', hint: '03 / Selected GitHub builds', href: '/#projects', external: false, action: '', keywords: 'projects github work' },
+  { group: 'Navigate', label: 'Projects', hint: '02 / Featured builds & archive', href: '/#projects', external: false, action: '', keywords: 'projects github work' },
+  { group: 'Navigate', label: 'Expertise', hint: '03 / Technical domains', href: '/#expertise', external: false, action: '', keywords: 'expertise stack skills rust typescript claude antigravity' },
   { group: 'Navigate', label: 'Contact', hint: '04 / Email & links', href: '/#contact', external: false, action: '', keywords: 'contact email hire' },
   { group: 'Actions', label: 'Copy Email', hint: 'altobellidardo@gmail.com', href: '', external: false, action: 'copy-email', keywords: 'copy email mail contact' },
   { group: 'Actions', label: 'Open GitHub', hint: 'github.com/altobellidardo', href: 'https://github.com/altobellidardo', external: true, action: '', keywords: 'github repos code' },
@@ -101,6 +104,8 @@ const items = [
 </dialog>
 
 <script>
+  import { navigate } from 'astro:transitions/client';
+
   function setupCommandPalette() {
     const dialog = document.getElementById('cmd-dialog') as HTMLDialogElement | null;
     const closeBtn = document.getElementById('cmd-close');
@@ -181,7 +186,7 @@ const items = [
         if (external) {
           window.open(href, '_blank', 'noopener,noreferrer');
         } else {
-          window.location.href = href;
+          navigate(href);
         }
       }
     };
@@ -254,8 +259,8 @@ const items = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    padding: 0.28rem 0.62rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
     background: color-mix(in srgb, var(--bg) 58%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -290,7 +295,7 @@ const items = [
   }
 
   .cmd-dialog::backdrop {
-    background: rgba(5, 5, 5, 0.76);
+    background: var(--backdrop-dark);
     backdrop-filter: blur(6px);
   }
 
@@ -298,7 +303,7 @@ const items = [
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 2px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 24px 64px var(--shadow-strong);
     overflow: hidden;
   }
 
@@ -341,10 +346,11 @@ const items = [
     color: var(--text-muted);
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.25rem 0.5rem;
+    padding: 0.4rem 0.7rem;
     border-radius: 2px;
     cursor: pointer;
-    min-height: 30px;
+    min-height: 40px;
+    min-width: 44px;
   }
 
   .cmd-close:hover {
