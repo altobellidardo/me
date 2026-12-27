@@ -20,7 +20,6 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
       <span class="sec-idx">02 /</span>
       Projects
     </h2>
-    <p>Featured builds in production, systems, and tooling — plus the full archive below.</p>
   </div>
 
   <!-- Featured Showcase: Alternating Editorial Split Plates -->
@@ -28,7 +27,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     {featuredProjects.map((project, index) => {
       const idx = String(index + 1).padStart(2, '0');
       const isReverse = index % 2 === 1;
-      const figCaption = `FIG. ${idx} — ${project.data.title.toUpperCase()} · ${project.data.category ?? 'SYSTEM'}`;
+      const figCaption = `${idx} · ${project.data.title.toUpperCase()}`;
       return (
         <article class={`showcase-plate ${isReverse ? 'reverse' : ''}`}>
           <div class="plate-spotlight" aria-hidden="true"></div>
@@ -36,16 +35,20 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
           <div class="plate-info">
             <div class="plate-top">
               <span class="number">{idx} /</span>
-              <span class="badge-featured">{project.data.category ?? 'Featured'}</span>
+              <span class="plate-cat">{project.data.category ?? 'Featured'}</span>
               <span class="badge-year">
                 {project.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
               </span>
             </div>
 
-            <h3>{project.data.title}</h3>
+            <h3>
+              <a href={`/projects/${project.id}`} class="plate-title-link">
+                {project.data.title}
+              </a>
+            </h3>
             <p class="plate-desc">{project.data.description}</p>
 
-            <ul class="tag-list" aria-label="Technologies">
+            <ul class="stack-line" aria-label="Technologies">
               {project.data.tags.slice(0, 6).map((tag) => (
                 <li>{tag}</li>
               ))}
@@ -145,29 +148,25 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
         return (
           <article class="archive-row" data-category={cat}>
             <div class="row-left">
-              <span class="row-num">
+              <span class="row-num" aria-hidden="true">
                 {String(num).padStart(2, '0')}
               </span>
-              <a
-                href={`/projects/${project.id}`}
-                class="row-thumb"
-                aria-label={`Inspect ${project.data.title}`}
-              >
+              <div class="row-thumb" aria-hidden="true">
                 {project.data.previewImage ? (
                   <img
                     src={project.data.previewImage}
-                    alt={project.data.previewAlt ?? project.data.title}
+                    alt=""
                     width="112"
                     height="62"
                     loading="lazy"
                     decoding="async"
                   />
                 ) : (
-                  <span class="row-thumb-fallback" aria-hidden="true">
+                  <span class="row-thumb-fallback">
                     {project.data.category === 'Hardware' ? 'IOT' : project.data.title.slice(0, 2).toUpperCase()}
                   </span>
                 )}
-              </a>
+              </div>
               <div class="row-main">
                 <a href={`/projects/${project.id}`} class="row-title-link">
                   <span class="row-title">
@@ -210,13 +209,9 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                   Repo <span aria-hidden="true">↗</span>
                 </a>
               )}
-              <a
-                href={`/projects/${project.id}`}
-                class="row-inspect"
-                aria-label={`Inspect ${project.data.title}`}
-              >
+              <span class="row-inspect" aria-hidden="true">
                 →
-              </a>
+              </span>
             </div>
           </article>
         );
@@ -370,16 +365,12 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     margin-right: 0.25rem;
   }
 
-  .badge-featured {
+  .plate-cat {
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    padding: 0.2rem 0.55rem;
-    border-radius: 2px;
+    color: var(--text-muted);
   }
 
   .badge-year {
@@ -398,6 +389,10 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     line-height: 0.98;
   }
 
+  .plate-title-link:hover {
+    color: var(--accent);
+  }
+
   .plate-desc {
     font-size: 0.98rem;
     line-height: 1.6;
@@ -406,25 +401,24 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     max-width: 46ch;
   }
 
-  .tag-list {
+  .stack-line {
     list-style: none;
     padding: 0;
     margin: 0 0 1.5rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .tag-list li {
-    font-size: 0.72rem;
+    gap: 0.25rem 0;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     font-weight: 600;
     color: var(--text-muted);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 0.24rem 0.54rem;
-    border-radius: 2px;
+  }
+
+  .stack-line li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.55rem;
+    color: var(--accent);
   }
 
   .plate-footer {
@@ -621,6 +615,7 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
   }
 
   .archive-row {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.8fr) minmax(150px, 0.75fr) auto;
     gap: 1.5rem;
@@ -710,6 +705,23 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     transition: color 0.2s ease;
   }
 
+  /* Stretched link: makes the entire archive row clickable */
+  .row-title-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .row-title-link:focus-visible {
+    outline: none;
+  }
+
+  .archive-row:has(.row-title-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
   .row-title-link:hover,
   .archive-row:hover .row-title-link {
     color: var(--accent);
@@ -753,6 +765,11 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
     align-items: center;
     justify-content: flex-end;
     gap: 0.9rem;
+  }
+
+  .row-actions .ext-link {
+    position: relative;
+    z-index: 2;
   }
 
   .row-inspect {

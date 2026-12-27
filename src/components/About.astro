@@ -1,17 +1,12 @@
 ---
-const metrics = [
-  { value: '1ST', label: 'National Electronics Olympiad · INET 2024' },
-  { value: 'v2.0', label: 'Published Rust crate on crates.io' },
-  { value: '200H', label: 'Remote Full-Stack Internship · MecanTronic' },
-  { value: 'EU', label: 'Italian Passport · No visa needed' },
-];
-
 const credentials = [
-  { label: 'Experience', value: 'Full Stack Dev Intern · MecanTronic (Remote · 2024 · 200h)' },
+  { label: 'Experience', value: 'Full Stack Dev Intern · MecanTronic (Remote, 2024 · 200h)' },
+  { label: 'Open Source', value: 'gpui-scroll v2.0 published on crates.io' },
   { label: 'Achievement', value: '1st Place · National Electronics Olympiad (INET 2024)' },
-  { label: 'Education', value: 'Information Systems Eng. · UTN (In progress)' },
-  { label: 'Foundation', value: 'Electronic Technician · Roberto Rocca (2018–2024)' },
+  { label: 'Education', value: 'Information Systems Engineering · UTN (In progress)' },
+  { label: 'Foundation', value: 'Certified Electronic Technician · Roberto Rocca (2018–2024)' },
   { label: 'Networking', value: 'Cisco CCNA 1 & CCNA 2' },
+  { label: 'Mobility', value: 'Italian passport · EU work authorized' },
 ];
 ---
 
@@ -23,26 +18,15 @@ const credentials = [
     </h2>
     <div class="content">
       <p class="lead">
-        I am a Software Engineer &amp; Builder with a foundation as a Certified Electronic Technician,
-        currently studying Information Systems Engineering at UTN. I build end-to-end software across
-        web, systems, and developer tooling.
+        Software engineer with a foundation as a Certified Electronic Technician, currently studying
+        Information Systems Engineering at UTN.
       </p>
 
       <p class="body-copy">
-        My approach combines software craftsmanship (TypeScript, Python, Rust &amp; GPUI) with low-level
-        electronics and networking fundamentals. I work heavily with AI-assisted workflows using
-        <strong>Claude Code</strong> and <strong>Antigravity</strong> to ship faster without
-        sacrificing clarity.
+        I build across TypeScript, Python, Rust, and GPUI, grounded in electronics and networking.
+        Day to day I work with <strong>Claude Code</strong> and <strong>Antigravity</strong> to
+        prototype and ship faster.
       </p>
-
-      <div class="metrics-strip" aria-label="Key milestones">
-        {metrics.map((m) => (
-          <div class="metric-cell">
-            <span class="metric-value">{m.value}</span>
-            <span class="metric-label">{m.label}</span>
-          </div>
-        ))}
-      </div>
 
       <dl class="credentials">
         {credentials.map((item) => (
@@ -103,39 +87,6 @@ const credentials = [
     font-weight: 600;
   }
 
-  .metrics-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    padding: 1.5rem 0;
-    margin-bottom: 1.5rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .metric-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .metric-value {
-    font-family: var(--font-display);
-    font-size: clamp(1.85rem, 3vw, 2.5rem);
-    font-weight: 800;
-    line-height: 1;
-    color: var(--accent);
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .metric-label {
-    font-size: 0.78rem;
-    line-height: 1.4;
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-
   .credentials {
     margin: 0;
     border-top: 1px solid var(--border);
@@ -172,10 +123,6 @@ const credentials = [
     .editorial-grid {
       grid-template-columns: 1fr;
       gap: 1.75rem;
-    }
-    .metrics-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem 1rem;
     }
     .cred-row {
       grid-template-columns: 1fr;

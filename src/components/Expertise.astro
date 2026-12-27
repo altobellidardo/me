@@ -63,7 +63,6 @@ const highlighted = new Set(['Claude Code', 'Antigravity']);
       <span class="sec-idx">03 /</span>
       Expertise
     </h2>
-    <p>Grouped by domain — from electronics and networking to AI-assisted software engineering.</p>
   </div>
 
   <div class="domain-rows">
@@ -73,9 +72,9 @@ const highlighted = new Set(['Claude Code', 'Antigravity']);
           <span class="domain-code">{domain.code} /</span>
           <h3 class="category-title">{domain.title}</h3>
         </div>
-        <ul class="pill-list">
+        <ul class="skill-list">
           {domain.items.map((item) => (
-            <li class={`pill ${highlighted.has(item) ? 'pill-accent' : ''}`}>{item}</li>
+            <li class={`skill-item ${highlighted.has(item) ? 'skill-accent' : ''}`}>{item}</li>
           ))}
         </ul>
       </div>
@@ -173,29 +172,30 @@ const highlighted = new Set(['Claude Code', 'Antigravity']);
     line-height: 1.15;
   }
 
-  .pill-list {
+  .skill-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem 0.5rem;
-  }
-
-  .pill {
-    font-size: 0.84rem;
-    font-weight: 500;
+    row-gap: 0.4rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
     color: var(--text-muted);
-    background: transparent;
-    border: 1px solid var(--border);
-    padding: 0.32rem 0.7rem;
-    border-radius: 2px;
   }
 
-  .pill-accent {
+  .skill-item {
+    font-weight: 500;
+  }
+
+  .skill-item:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.55rem;
+    color: var(--border-control);
+  }
+
+  .skill-accent {
     color: var(--accent);
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
     font-weight: 600;
   }
 
