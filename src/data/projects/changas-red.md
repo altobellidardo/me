@@ -1,12 +1,12 @@
 ---
 title: "Changas Red"
-description: "Web app (Next.js) and mobile app for iOS & Android (React Native / Expo) backed by Supabase — connecting tradespeople with clients in Campana and shipped to Google Play and the App Store."
+description: "Web app (Next.js) and mobile app for iOS & Android (React Native / Expo) backed by Supabase — connecting tradespeople with clients in Campana (published on Google Play & App Store in 2024; later sunset)."
 pubDate: 2024-08-15
 previewImage: "/projects/changas-red-logo.webp"
 previewAlt: "Changas Red logo"
 tags: ["Next.js", "React Native", "Expo", "Supabase", "iOS / Android"]
 category: "Web"
-metaNote: "Play Store & App Store · 2 press articles"
+metaNote: "2024 · Play/App Store (sunset)"
 order: 6
 featured: false
 ---
@@ -18,7 +18,7 @@ Changas Red is a local employment and trades platform built by a team of 4 Elect
 ## Architecture & My Role
 
 - **Web App (Next.js) & Backend (Supabase):** My main focus on the team — building the web application and integrating **Supabase** for data storage and matching workflows.
-- **Mobile App (React Native / Expo):** Cross-platform mobile app shipped for both **iOS and Android**, published on **Google Play** and the **App Store**.
+- **Mobile App (React Native / Expo):** Cross-platform mobile app shipped for both **iOS and Android**, published on **Google Play** and the **App Store** in 2024 (later sunset after ending paid store accounts).
 - **Direct Local Matching:** Search filters allowing users to post jobs and offer trade services quickly without friction.
 
 ## Impact & Press
