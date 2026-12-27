@@ -27,3 +27,8 @@ featured: true
 ## Architecture
 
 ![gpui-scroll crate and WASM demo architecture diagram](/projects/gpui-scroll-architecture.svg)
+
+## Trade-offs & Key Decisions
+
+- **`f64` Fenwick tree over linear scan:** Delivers `O(log n)` variable-height offset queries (`44.8 ns` on 1M rows) with compact memory and simpler code than a full segment tree.
+- **`#![forbid(unsafe_code)]` over micro-unsafe tricks:** Guarantees memory safety across both native desktop and WASM targets, trading away a small amount of low-level tuning flexibility.

@@ -34,3 +34,9 @@ Md to Web is a production self-hosted publishing platform that turns Markdown fi
 ## Architecture
 
 ![md-to-web self-hosted Docker and Caddy architecture diagram](/projects/md-to-web-architecture.svg)
+
+## Trade-offs & Key Decisions
+
+- **SQLite (`bun:sqlite` WAL) over Postgres:** On a compact VPS, SQLite eliminates a separate database container and network hop while staying fast for single-node reads. Trade-off: no horizontal multi-node writes — mitigated with daily `VACUUM INTO` snapshots and `scripts/restore-test.sh`.
+- **Passkeys (WebAuthn) over passwords & SMTP:** Eliminated password hashing, reset tokens, and mail server upkeep. Trade-off: requires a WebAuthn-capable device or password manager.
+- **Single-domain Caddy proxy over split API subdomains:** Kept web and `/api/*` on one origin to avoid CORS configuration and cross-subdomain cookie edge cases.

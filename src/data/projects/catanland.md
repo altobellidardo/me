@@ -27,3 +27,8 @@ Catanland is a non-commercial, experimental 3D web prototype conceived as a livi
 ## Architecture
 
 ![Catanland 3D engine and Blender MCP asset pipeline diagram](/projects/catanland-architecture.svg)
+
+## Trade-offs & Key Decisions
+
+- **Pure deterministic `game-core` over rules inside React/Three.js:** Adds explicit contract plumbing via `packages/shared`, but guarantees seeded reproducibility and keeps the door open for authoritative WebSocket multiplayer without rewriting rules.
+- **On-demand shadow baking & `AdaptiveDpr` over fixed max fidelity:** Trades minor visual softening on weaker GPUs for consistent frame rates across desktop and mobile browsers.
