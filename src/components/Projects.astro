@@ -112,7 +112,9 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                 <img
                   src={project.data.previewImage}
                   alt={project.data.previewAlt ?? project.data.title}
-                  loading={index === 0 ? 'eager' : 'lazy'}
+                  width="1160"
+                  height="600"
+                  loading="lazy"
                   decoding="async"
                 />
               ) : (
@@ -162,6 +164,8 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
                   <img
                     src={project.data.previewImage}
                     alt={project.data.previewAlt ?? project.data.title}
+                    width="112"
+                    height="62"
                     loading="lazy"
                     decoding="async"
                   />
@@ -671,11 +675,10 @@ const archiveProjects = projects.filter((p) => !p.data.featured).sort(byOrder);
 
   .row-thumb-fallback {
     font-family: var(--font-index);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.12em;
     color: var(--accent);
-    opacity: 0.75;
   }
 
   .row-num {

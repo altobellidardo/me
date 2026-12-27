@@ -2,7 +2,7 @@
 title: "Changas Red"
 description: "Web app (Next.js) and mobile app for iOS & Android (React Native / Expo) backed by Supabase — connecting tradespeople with clients in Campana and shipped to Google Play and the App Store."
 pubDate: 2024-08-15
-previewImage: "/projects/changas-red-logo.png"
+previewImage: "/projects/changas-red-logo.webp"
 previewAlt: "Changas Red logo"
 tags: ["Next.js", "React Native", "Expo", "Supabase", "iOS / Android"]
 category: "Web"

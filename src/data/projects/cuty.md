@@ -2,7 +2,7 @@
 title: "Cuty"
 description: "Windows-first, ultra-low-resource desktop launcher built 100% in Rust with GPUI and Hexagonal Architecture."
 pubDate: 2026-12-17
-previewImage: "/projects/cuty-preview.jpg"
+previewImage: "/projects/cuty-preview.webp"
 previewAlt: "Cuty desktop launcher running on Windows"
 repoUrl: "https://github.com/altobellidardo/cuty"
 tags: ["Rust", "GPUI", "Windows", "Hexagonal Arch"]
